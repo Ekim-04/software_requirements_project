@@ -1,0 +1,58 @@
+[#g5,reftext=G.5]
+=== (G.5) High-level usage scenarios
+
+The following use case diagram illustrates the principal
+interactions between ACME Doty and its actors.
+
+.High-level use case diagram
+image::mockups/use_case_model.png[ACME Doty Use Case Diagram, width=100%, align=center]
+
+* *UC1: Capture a Meeting*
+. The user declares the conversation setting as a workplace meeting.
+. The user informs the participants that the conversation will be recorded.
+. The user confirms that the required consent has been obtained.
+. The user starts the capture, and Doty indicates that recording is active.
+. The user ends the capture when the meeting is over.
+. Doty makes the meeting transcript and summary available in the user's memory.
+
+* *UC2: Capture a Lecture*
+. The student declares the conversation setting as a lecture.
+. The student confirms that recording is permitted and any required consent has been obtained.
+. The student positions Doty and starts the capture.
+. The student follows the lecture while Doty records and indicates its recording state.
+. The student ends the capture when the lecture is over.
+. Doty makes the lecture transcript and summary available for subsequent study.
+
+* *UC3: Handle Recording Consent Withdrawal*
+. A recorded participant informs the user that they no longer consent to being recorded.
+. The user stops the capture, and Doty indicates that recording has ended.
+. The participant requests the removal of their previously recorded contributions.
+. The user submits the removal request through Doty.
+. Doty communicates the outcome of the request to the user, who informs the participant.
+. The user resumes recording only if recording is permitted and all required consent has been obtained.
+
+* *UC4: Review and Manage Memory*
+. The user opens their memory to view previously captured conversations.
+. The user searches or filters conversations by date, setting, or participant.
+. The user selects a conversation and reviews its summary.
+. The user examines the transcript to verify what was said and by whom.
+. The user shares a summary where disclosure is permitted.
+. The user deletes a conversation that is no longer needed, subject to applicable retention obligations.
+
+* *UC5: Ask Doty a Question*
+. The user submits a question using natural language.
+. The user specifies whether Doty should search a particular conversation or across their accessible memory.
+. Doty retrieves information relevant to the question.
+. Doty provides an answer with references to supporting passages or indicates that insufficient information is available.
+. The user examines the source passages to verify the answer, when available.
+. The user submits a follow-up question or ends the interaction.
+
+* *UC6: Capture a Confidential Professional Conversation*
+. The professional declares the conversation setting as a confidential professional discussion.
+. The professional confirms that recording is permitted and the required consent has been obtained.
+. The professional starts the capture, and Doty indicates that recording is active.
+. The professional conducts the discussion and ends the capture when it is complete.
+. Doty makes the recording, transcript, and summary accessible only to authorized users.
+. The professional reviews the information while respecting applicable confidentiality and retention obligations.
+
+

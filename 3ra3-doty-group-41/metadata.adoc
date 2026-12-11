@@ -1,0 +1,7 @@
+Haoran Li <li2765@mcmaster.ca>; Caidan Klumpenhouwer <klumpenc@mcmaster.ca>
+:project-title: ACME-41
+:course-number: SE/CS 3RA3
+:course-term: Fall 2026
+:revnumber: 3
+:milestone: 3
+//:env-draft: // Comment this variable to disable draft mode

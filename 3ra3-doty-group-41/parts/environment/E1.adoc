@@ -1,0 +1,43 @@
+[#e1,reftext=E.1]
+=== (E.1) Glossary
+
+
+
+==== (E.1.1) Vocabulary
+
+* *Participant:* An individual whose speech is captured during
+a conversation, regardless of whether they operate Doty.
+
+* *Capture:* A recording of a conversation with an explicit
+start and end, serving as a unit of recording, consent
+management, and retention.
+
+* *Memory:* A user's persistent, searchable collection of
+captures and their derived information, distinct from
+temporary device storage.
+
+* *Setting:* The declared context of a conversation, such
+as a workplace meeting, educational activity, or confidential
+professional discussion.
+
+* *Regime:* The set of applicable consent, retention,
+disclosure, and access rules associated with a conversation's
+jurisdiction and setting.
+
+*Acronyms*
+
+* *PIPEDA:* Personal Information Protection and Electronic
+Documents Act (Canada).
+* *PHIPA:* Personal Health Information Protection Act, 2004
+(Ontario).
+* *HIPAA:* Health Insurance Portability and Accountability
+Act (United States).
+* *FERPA:* Family Educational Rights and Privacy Act
+(United States).
+* *ASR:* Automatic Speech Recognition.
+
+
+==== (E.1.2) Domain Model
+
+.ACME Doty Domain Model
+image::models/domain_model.svg[Domain Model, width=100%, align=center]

@@ -1,0 +1,66 @@
+[#g4,reftext=G.4]
+=== (G.4) Functionality Overview
+
+ifdef::env-draft[]
+TIP: _Overview of the functions (behavior) of the system. Principal properties only (details are in the System book). It is a short overview of the functions of the future system, a kind of capsule version of book S, skipping details but enabling readers to get a quick grasp of what the system will do._  <<BM22>>
+endif::[]
+
+
+The essential functional requirements for ACME Doty, derived from the needs of HammerCorp Inc. and the stakeholders identified in G.7, include:
+
+- **Audio Recording and Storage (FR41):** Doty shall allow users to capture permitted conversations and store recordings for subsequent review and retrieval. The system shall support stopping captures when consent is withdrawn and handling requests concerning previously recorded contributions according to applicable obligations.
+
+- **Cross-Device Communication (FR42):** Doty shall support data communication between the standalone recording device and its companion application. The application shall allow authorized users to access, organize, share, and delete conversation information, subject to applicable privacy and retention obligations.
+
+- **Conversation Insight (FR43):** Doty shall process captured conversations to generate transcripts that represent spoken content and distinguish between speakers where possible. The system shall also produce concise summaries highlighting relevant information, such as academic concepts, meeting decisions, and commitments, according to the conversation setting.
+
+- **Context-Sensitive Retrieval (FR44):** Doty shall allow users to ask natural-language questions and retrieve relevant information from their stored conversation memory. Retrieved answers shall include references to the relevant source conversations and passages so that users can verify the information provided.
+
+- **Passive Indication (FR45):** Doty shall communicate its recording state through clear, non-intrusive indications that can be recognized by users and recorded conversation participants. These indications shall distinguish active recording from inactive recording without unnecessarily interrupting the conversation.
+
+The two most essential functional requirements are Conversation Insight (FR43) and Passive Indication (FR45). Conversation Insight differentiates Doty from conventional audio recording tools by transforming recorded conversations into accessible transcripts and meaningful summaries, supporting the learning and productivity benefits identified in G.3. This capability provides HammerCorp with a competitive advantage by reducing the effort required to review and understand past conversations. Passive Indication is equally important because participant awareness and trust are fundamental to the adoption of a recording device, particularly in confidential professional environments. Together, these requirements support HammerCorp's business objectives by balancing intelligent conversation processing with transparency and respect for participant privacy.
+
+Two non-functional requirements derived from the objectives of ACME Doty include:
+
+- **Privacy Compliance (NFR41):** Doty shall comply with applicable privacy, recording, and data protection obligations in the jurisdictions and professional settings in which it operates. The collection, processing, storage, access, disclosure, and removal of conversation information shall respect the consent and confidentiality requirements of the applicable regime.
+
+- **Functional Reliability (NFR42):** Under normal operating conditions, at least 99% of initiated captures that are permitted and completed by the user shall be successfully recorded, stored, and made available for retrieval. Recording or storage failures shall be communicated to the user, and failed captures shall not be presented as successfully completed.
+
+Privacy Compliance is essential because Doty processes conversation information that may contain personal, sensitive, or professionally protected content, directly affecting both users and recorded conversation participants. Respecting applicable privacy obligations supports stakeholder trust and reduces the risk of unauthorized information handling. Functional Reliability is equally important because users are expected to rely on Doty without continuously monitoring its operation, as established in G.1 and G.3. Reliable recording and clear failure notification reduce the risk of important conversation information being lost without the user's knowledge.
+
+.RACI Matrix in relation to Stakeholders for ACME Doty
+[cols="4,1,1,1,1,1,1,1", options="header"]
+|===
+| Requirement
+| Students
+| Workplace Users
+| Confidential Professionals
+| Participants
+| Client
+| Authorities
+| Developers
+
+| Audio Recording and Storage (FR41)
+| C | C | C | C | A | — | R
+
+| Cross-Device Communication (FR42)
+| C | C | C | I | A | — | R
+
+| Conversation Insight (FR43)
+| C | C | C | I | A | — | R
+
+| Context-Sensitive Retrieval (FR44)
+| C | C | C | I | A | — | R
+
+| Passive Indication (FR45)
+| C | C | C | C | A | — | R
+
+| Privacy Compliance (NFR41)
+| I | I | C | C | A | C | R
+
+| Functional Reliability (NFR42)
+| C | C | C | I | A | — | R
+|===
+
+*Legend:* R = Responsible; A = Accountable; C = Consulted;
+I = Informed; — = No assigned role.

@@ -1,0 +1,163 @@
+[#s6,reftext=S.6]
+=== (S.6) Verification and acceptance criteria
+
+ifdef::env-draft[]
+TIP: _Specification of the conditions under which an implementation will be deemed satisfactory. Here, "verification" as shorthand for what is more explicitly called "Verification & Validation" (V&V), covering several levels of testing — module testing, integration testing, system testing, user acceptance testing — as well as other techniques such as static analysis and, when applicable, program proving._  <<BM22>>
+endif::[]
+
+==== (S.6.1) Functional Requirements Validation
+
+The functional requirements identified in <<s2>> will be validated through unit testing, integration testing, system testing, and user acceptance testing. Unit tests will verify individual functionalities within each business component, while integration tests will verify interactions between the components identified in <<s1>>, their interfaces, and the external services identified in <<e2>>. System tests will exercise the main success scenarios and secondary scenarios defined in <<s4>>, including consent refusal, connectivity interruptions, unauthorized access, and unsuccessful processing. Regression testing will ensure that previously verified functionalities remain operational following system changes. User acceptance testing will involve representative learners, workplace users, confidential professionals, and recorded conversation participants, together with acceptance workshops involving HammerCorp, to evaluate whether the system satisfies stakeholder needs and the objectives established in <<g3>> and <<g4>>. Each test will be associated with its corresponding requirement identifiers to maintain traceability throughout development.
+
+==== (S.6.2) Non-Functional Requirements Fit Criteria
+
+The following fit criteria define the conditions under which the non-functional requirements identified in <<s2>> will be considered satisfactory. Where applicable, quantitative performance criteria distinguish between best achievable, target, and worst acceptable values, while mandatory privacy and security obligations permit no violations.
+
+* *Capture Reliability (NF211):* Capture reliability will be evaluated using at least 1,000 permitted capture attempts across the three conversation settings, including temporary connectivity interruptions. For recordings of up to one hour, a capture is considered successful when its audio, transcript, and summary are stored and retrievable within 15 minutes after recording has ended and the required connectivity is available. The proposed best achievable success rate is 100%, the target is 99.5%, and the worst acceptable rate is 99%, reflecting the importance of preserving conversation information. Separate failure-injection tests will verify that every unsuccessful capture is reported to the user and is never presented as successfully completed.
+
+* *Indicator Responsiveness (NF212):* The recording indication will be evaluated through at least 200 recording-state transitions, covering start, pause, resume, and end operations. The elapsed time between the actual recording-state transition and the corresponding change in the device's recording indication will be measured using synchronized timestamps. The proposed best achievable response time is 0.1 seconds, the target is 0.5 seconds, and the worst acceptable response time is one second. Every tested transition must satisfy the maximum delay, and the active and inactive indications must be visibly distinguishable.
+
+* *Privacy Compliance (NF221):* For every supported combination of jurisdiction and conversation setting, acceptance tests will evaluate consent, withdrawal, retention, access, disclosure, confidentiality, and removal operations against the applicable regime. The expected outcomes of these tests will be reviewed by qualified privacy and legal representatives before release. All tested operations must satisfy the applicable obligations, with no confirmed violations accepted. An independent annual privacy review will additionally assess compliance, and any identified non-compliance must be addressed.
+
+* *Maintainable Rules (NF222):* Authorized HammerCorp personnel must be able to update the rules associated with a jurisdiction and conversation setting without releasing a new version of the Companion App or Doty device software. For connected devices, the proposed best achievable update time is one hour, the target is six hours, and the worst acceptable update time is 24 hours after publication. Testing will verify that subsequent captures apply the updated regime following synchronization. Devices that are unable to establish current applicable obligations must prevent recording until those obligations can be established.
+
+* *Transcript Quality (NF231):* Generated transcripts will be evaluated against manually verified reference transcripts containing at least 10,000 words of clear speech across the three conversation settings. Word error rate will be calculated as the sum of word substitutions, deletions, and insertions divided by the total number of reference words. Subject to agreement with HammerCorp, the proposed best achievable word error rate is 2%, the target is 5%, and the worst acceptable rate is 10%. In a separate evaluation of at least 100 passages containing transcription errors, at least 95% of the erroneous passages must be identified through visible uncertainty indications.
+
+* *Provider Data Protection (NF232):* Every external speech and language model provider must be subject to an agreement prohibiting unauthorized retention, reuse, and disclosure of conversation information. The system must use available provider configurations that prevent conversation content from being retained beyond authorized processing or reused for unrelated purposes. Compliance will be evaluated through contractual reviews before provider adoption and annual audits of available compliance evidence and service configurations. Providers that fail to satisfy these conditions must not receive conversation information.
+
+* *Durability and Integrity (NF241):* Stored conversation information must remain intact and retrievable throughout its applicable retention period, except where authorized modification, redaction, or removal has occurred. Monthly integrity checks and retrieval tests will compare stored information against its expected authorized state, while recovery tests will simulate storage failures, service interruptions, and system restarts. The acceptance criterion is zero unauthorized losses or modifications during testing, with a target of zero discrepancies over twelve consecutive months of operation. Any discrepancy must be investigated and recovered where permitted under the applicable regime.
+
+* *Encryption (NF242):* All conversation information must be encrypted during transmission and storage, including communication between the Doty device, Companion App, cloud infrastructure, and external processing services. Network connections carrying conversation information must use TLS 1.2 or later, while device-to-app communication must use an appropriate encrypted communication mechanism. Security testing before each release will examine network communication, Bluetooth communication, persistent storage, and temporary local audio storage. No unencrypted conversation information may be identified in the tested transmission channels or storage locations.
+
+* *Response Time (NF251):* Query response time will be measured from question submission to the presentation of an answer with supporting references or an appropriate indication of insufficient information. Performance testing will execute at least 1,000 queries under a proposed reference workload of ten concurrent users, each possessing a memory of up to 500 captures, under stable network connectivity. The proposed best achievable 95th-percentile response time is two seconds, the target is five seconds, and the worst acceptable value is ten seconds. At least 95% of submitted queries must receive a valid response within ten seconds, with errors and timeouts counted as unsuccessful responses.
+
+* *Access Limits (NF252):* Authorization testing will use at least two authenticated user accounts containing distinct conversation information, with at least 1,000 unauthorized retrieval attempts performed per account. Tests will also exercise each supported query scope to ensure that information outside the selected capture or conversation setting is excluded. No unauthorized or out-of-scope conversation information may appear in generated answers, search results, or supporting source references. Annual penetration testing will additionally evaluate whether unauthorized access to another user's conversation memory is possible.
+
+==== (S.6.3) Test Cases
+
+The most important scenario identified in <<S4>> is *(S.4.1) Capture a Meeting*. This scenario represents the principal recording and processing workflow of ACME Doty and involves four of the five business components identified in <<S1>>. It also exercises Conversation Insight (FR43) and Passive Indication (FR45), the two prioritized functionalities identified in <<G4>>. Successful execution of this scenario establishes the foundation for subsequent conversation memory management and context-sensitive information retrieval.
+
+The following five test cases are proposed to support the validation of this scenario.
+
+. *T1: Setting and Regime Test*
+** *Objective:* To verify that the declared conversation setting and jurisdiction result in the correct recording and consent requirements.
+** *Preconditions:* The user is authenticated, the Doty device is paired, and the system contains a supported regime profile with known expected obligations.
+** *Procedure:* Declare a meeting in a supported jurisdiction and compare the displayed recording and consent requirements with the expected regime profile. Repeat the procedure without providing sufficient jurisdiction information, and subsequently provide the missing information.
+** *Expected Result:* The system presents the recording and consent requirements associated with the declared jurisdiction and setting. When the applicable regime cannot be established, the system requests clarification and prevents recording until the applicable obligations are established.
+
+. *T2: Consent Gating Test*
+** *Objective:* To verify that a capture cannot begin without satisfying the applicable consent requirements and that consent withdrawal stops an active capture.
+** *Preconditions:* A meeting capture has been prepared under a regime requiring explicit consent from all recorded participants.
+** *Procedure:* Attempt to start the capture without recording the required consent. Record a refusal from one participant and attempt to start again. Establish valid consent from all participants and initiate the capture. During recording, have one participant withdraw consent and have the user report the withdrawal through the Companion App.
+** *Expected Result:* Recording is prevented while the required consent conditions remain unsatisfied. Once valid consent is established, recording begins, and the applicable consent decisions are stored with their form and time. Following the reported withdrawal, recording stops, the withdrawal is recorded, and the recording indication becomes inactive.
+
+. *T3: Recording and Indication Test*
+** *Objective:* To verify recording control, recording indication, local audio retention, and communication between the Doty device and Companion App.
+** *Preconditions:* The applicable regime has been established, all required consent conditions have been satisfied, and the device has sufficient battery capacity and local storage.
+** *Procedure:* Start, pause, resume, and end a capture while measuring the recording indication delay at each transition. Repeat the recording while temporarily disabling network connectivity, and repeat again while temporarily disconnecting the Doty device from the Companion App. Restore connectivity and inspect the transferred audio.
+** *Expected Result:* Recording starts, pauses, resumes, and ends according to the user's actions, and the recording indication reflects each transition within one second. Audio captured during permitted offline recording is retained locally without unintended recording during pauses. Once connectivity is restored, the retained audio is transferred for processing without unintended loss or duplication.
+
+. *T4: Transcript and Summary Test*
+** *Objective:* To verify the generation of transcripts, speaker distinctions, setting-aware summaries, and uncertainty indications.
+** *Preconditions:* A permitted meeting recording involving three speakers is available for processing, together with a manually verified reference transcript and a reference list of decisions, commitments, and open questions.
+** *Procedure:* Process the scripted meeting recording and compare the generated transcript with the reference transcript. Review whether speaker distinctions and meeting-specific information are represented correctly in the generated outputs. Repeat the procedure using a recording containing deliberately unclear speech.
+** *Expected Result:* The generated transcript represents the recorded speech, distinguishes speakers where possible, and meets the applicable transcript quality criterion for clear speech. The summary accurately identifies the relevant decisions, commitments, and open questions from the meeting without introducing unsupported information. Passages identified by the Understanding Engine as uncertain are visibly marked for subsequent user verification.
+
+. *T5: Storage and Failure Reporting Test*
+** *Objective:* To verify successful conversation storage and retrieval, together with accurate reporting of unsuccessful captures.
+** *Preconditions:* The user is authenticated, and the recording, processing, and storage services are available in the test environment.
+** *Procedure:* Complete a permitted meeting capture and verify that its audio, transcript, and summary can be retrieved through the Conversation Memory interface. Repeat the scenario while separately inducing recording, processing, and storage failures.
+** *Expected Result:* The successfully completed capture appears in the user's memory with its associated audio, transcript, and summary. Each deliberately induced failure is reported to the user, and no unsuccessful capture is presented as successfully completed.
+
+
+==== (S.6.4) Traceability Matrix
+
+The following traceability matrix identifies the relationships between the proposed test cases for scenario S.4.1 and the corresponding requirements defined in <<S2>>. Each test case is associated with the functional and non-functional requirements that it supports in validating the selected scenario.
+
+.Traceability Matrix for Scenario S.4.1
+[cols="1,2,1,4,1",options="header"]
+|===
+| Test ID
+| Test Description
+| Requirement ID
+| Requirement Description
+| Status
+
+.3+| T1
+.3+| Setting and Regime Test
+| F211
+| Declare the conversation setting and control the capture lifecycle.
+.3+| Not Started
+
+| F221
+| Determine the applicable regime and present its recording and consent requirements.
+
+| NF221
+| Respect the privacy and consent obligations of the applicable regime.
+
+.5+| T2
+.5+| Consent Gating Test
+| F211
+| Initiate and stop permitted conversation captures.
+.5+| Not Started
+
+| F222
+| Record applicable participant consent decisions before recording.
+
+| F223
+| Stop recording following consent withdrawal and record the withdrawal.
+
+| F212
+| Provide a clear indication of the current recording state.
+
+| NF221
+| Respect applicable consent and withdrawal obligations.
+
+.5+| T3
+.5+| Recording and Indication Test
+| F211
+| Start, pause, resume, and end conversation captures.
+.5+| Not Started
+
+| F212
+| Provide a clear and non-intrusive recording indication.
+
+| F213
+| Retain captured audio locally during connectivity interruptions.
+
+| F214
+| Exchange control commands and audio between the Doty device and Companion App.
+
+| NF212
+| Update the recording indication within the specified response-time limit.
+
+.4+| T4
+.4+| Transcript and Summary Test
+| F231
+| Generate transcripts representing spoken content and distinguish speakers where possible.
+.4+| Not Started
+
+| F232
+| Generate concise summaries grounded in recorded conversation information.
+
+| F233
+| Adapt conversation summaries to the declared setting.
+
+| NF231
+| Satisfy the specified transcription quality criterion.
+
+.3+| T5
+.3+| Storage and Failure Reporting Test
+| F241
+| Store captured audio, transcripts, and summaries in the user's conversation memory.
+.3+| Not Started
+
+| F242
+| Provide authorized access to stored conversation information.
+
+| NF211
+| Satisfy capture reliability requirements and accurately report unsuccessful captures.
+
+|===
+
+These five test cases support the validation of the principal recording workflow described in S.4.1. Additional testing according to the fit criteria defined in S.6.2 is required to fully verify non-functional requirements such as capture reliability, performance, privacy compliance, and security.

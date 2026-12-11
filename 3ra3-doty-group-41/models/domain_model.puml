@@ -1,0 +1,158 @@
+@startuml
+!include ../_style/puml.style
+
+top to bottom direction
+skinparam nodesep 45
+skinparam ranksep 45
+skinparam linetype polyline
+
+hide methods
+skinparam classAttributeIconSize 0
+
+class User {
+    name: String
+    email: String
+    defaultSetting: Setting
+}
+
+class Credentials {
+    identityReference: String
+}
+
+class Device {
+    id: String
+    batteryLevel: int
+    indicatorOn: boolean
+}
+
+class Memory
+
+class Regime {
+    jurisdiction: String
+    setting: Setting
+    consentForm: ConsentForm
+    retentionDays: int
+    disclosureRules: String
+    accessRules: String
+}
+
+class Capture {
+    id: String
+    start: DateTime [0..1]
+    end: DateTime [0..1]
+    setting: Setting
+    jurisdiction: String
+    state: CaptureState
+}
+
+class Participant {
+    name: String
+    speakerLabel: String [0..1]
+}
+
+class Consent {
+    form: ConsentForm
+    decision: ConsentDecision
+    recordedAt: DateTime
+    withdrawnAt: DateTime [0..1]
+}
+
+class AudioRecording {
+    duration: Duration
+}
+
+class Transcript
+
+class TranscriptPassage {
+    text: String
+    startTime: Duration
+    endTime: Duration
+    uncertain: boolean
+}
+
+class Summary {
+    concepts: String [0..*]
+    explanations: String [0..*]
+    decisions: String [0..*]
+    commitments: String [0..*]
+    openQuestions: String [0..*]
+}
+
+class Query {
+    question: String
+    answer: String [0..1]
+    scope: QueryScope
+    settingFilter: Setting [0..1]
+}
+
+User "1" *-left- "1" Credentials
+User "1" -down- "1..*" Device : pairs with
+User "1" *-down- "1" Memory
+User "1" -down- "0..*" Query : asks
+
+Device "1" -down- "0..*" Capture : records
+Memory "0..1" *-down- "0..*" Capture : stores
+Regime "1" -down- "0..*" Capture : governs
+
+Query "0..*" -right- "0..*" Capture : searches
+Query "0..*" -down- "0..*" TranscriptPassage : cites
+
+Capture "1" *-down- "0..1" Transcript
+Capture "1" *-down- "0..1" Summary
+Capture "1" *-down- "0..1" AudioRecording
+Capture "1" -- "0..*" Participant : involves
+Capture "1" *-- "0..*" Consent
+
+Transcript "1" *-down- "0..*" TranscriptPassage
+Participant "0..1" -- "0..*" TranscriptPassage : speaks
+Participant "1" -down- "0..*" Consent : has records
+
+' Layout-only links
+Device -[hidden]right- Memory
+Memory -[hidden]right- Regime
+Transcript -[hidden]right- Participant
+Participant -[hidden]right- AudioRecording
+AudioRecording -[hidden]right- Summary
+TranscriptPassage -[hidden]right- Consent
+
+enum Setting {
+    Meeting
+    Education
+    Confidential Practice
+}
+
+enum ConsentForm {
+    Notice
+    Implied
+    Explicit
+}
+
+enum CaptureState {
+    Prepared
+    Recording
+    Paused
+    PendingProcessing
+    Processing
+    Completed
+    Failed
+}
+
+enum ConsentDecision {
+  Granted
+  Refused
+}
+
+enum QueryScope {
+    SelectedCapture
+    SelectedSetting
+    EntireMemory
+}
+
+' Type dependencies (not object associations)
+Query .left.> QueryScope
+Regime .right.> Setting
+Capture .right.> CaptureState
+Consent .right.> ConsentForm
+Consent ..> ConsentDecision
+
+@enduml

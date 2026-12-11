@@ -1,0 +1,234 @@
+[#s4,reftext=S.4]
+=== (S.4) Detailed usage scenarios
+
+ifdef::env-draft[]
+TIP: _Examples of interaction between the environment (or human users) and the system, expressed as user stories. Such scenarios are not by themselves a substitute for precise descriptions of functionality (<<s3>>), but provide an important complement by specifying cases that these behavior descriptions must support; they also serve as a basis for developing test cases. The scenarios most relevant for stakeholders are given in chapter <<g5>> in the Goals book, at a general level, as use cases; in contrast, <<s4>> can refer to system components and functionality (from other chapters of the System book) as well as special and erroneous cases, and introduce more specific scenarios._  <<BM22>>
+endif::[]
+
+
+The following scenarios refine the principal use cases identified in G.5 and illustrate how stakeholders interact with ACME Doty. References to the functional and non-functional requirements defined in S.2 are included to maintain traceability.
+
+==== (S.4.1) Capture a Meeting
+
+* *Use Case:* UC1
+
+* *Context:* A workplace user wishes to participate actively in a meeting while preserving important conversation information for later review.
+
+* *Primary Actor:* Workplace User.
+
+* *Supporting Actors:* Recorded Conversation Participants.
+
+* *Preconditions:* The user is authenticated through the Companion App, the Doty device is paired and sufficiently charged, and the meeting participants are present.
+
+* *Trigger:* The user wishes to capture an upcoming meeting.
+
+*Main Success Scenario*
+
+. The user opens the Companion App and declares the conversation setting as Meeting and specifies the jurisdiction. (F211)
+. The Consent & Compliance Manager determines the applicable regime and presents its recording and consent requirements. (F221)
+. The user informs the participants about the recording, obtains the required consent, and records the relevant consent decisions through the Companion App. (F222)
+. The user starts the capture, and the Capture Manager activates recording and displays the recording indication. (F211, F212)
+. The meeting takes place while the Doty device records and temporarily retains the captured audio. (F213)
+. The user ends the capture, and the recording indication becomes inactive. The captured audio is transferred for processing. (F211, F212, F214)
+. The Understanding Engine generates a speaker-attributed transcript and a setting-aware summary highlighting decisions, commitments, and open questions, where present. (F231, F232, F233)
+. The Memory Store saves the captured audio, transcript, and summary in the user's conversation memory. (F241)
+. The system confirms successful completion, and the user can access the meeting information through the Companion App. (F242)
+
+*Secondary Scenarios*
+
+* 2.1. If the applicable regime cannot be established, the system requests clarification of the jurisdiction or setting. Recording remains unavailable until the applicable obligations are established.
+* 3.1. If the required consent conditions are not satisfied, the system prevents recording from starting.
+* 5.1. If smartphone or network connectivity is temporarily lost, the device continues recording locally and transfers the captured audio when connectivity is restored. (F213)
+* 5.2. If a participant withdraws consent, recording is stopped and the withdrawal is handled according to S.4.3. (F223)
+* 6.1. If connectivity is unavailable when the capture ends, the audio is retained locally and processing remains pending until connectivity is restored.
+* 7.1. If portions of the recording are identified as uncertain, the Understanding Engine marks the corresponding transcript passages. (F231)
+* 8.1. If recording, processing, or storage fails, the system informs the user of the failure and does not present the capture as successfully completed. (NF211)
+
+* *Minimal Postcondition:* Recording does not begin without satisfying the applicable consent requirements, and an unsuccessful capture is not presented as completed.
+
+* *Success Postcondition:* The meeting is stored in the user's memory with its audio recording, transcript, and setting-aware summary, together with the consent records required by the applicable regime.
+
+* *Relevant Non-Functional Requirements:* NF211, NF212, NF221, NF231, NF232, NF241, NF242.
+
+*Justification:* This scenario represents the fundamental recording and processing functionality of ACME Doty. It demonstrates how workplace users can participate in meetings while preserving important decisions and commitments for later review. It also exercises Conversation Insight (FR43) and Passive Indication (FR45), the two prioritized functionalities identified in G.4.
+
+.Activity diagram for Capture a Meeting
+image::models/capture-meeting.svg[Capture a Meeting Activity Diagram, width=95%, align=center]
+
+*Activity Diagram Justification:* This activity diagram illustrates the recording lifecycle and the decisions that determine whether a capture can proceed successfully. It clarifies how the system handles unavailable regime information, unsatisfied consent requirements, connectivity interruptions, and recording, processing, or storage failures. By connecting these decision branches to the secondary scenarios, the diagram distinguishes temporary interruptions from unsuccessful captures and demonstrates how recording and privacy obligations are maintained throughout the process.
+
+==== (S.4.2) Capture a Lecture
+
+* *Use Case:* UC2
+
+* *Context:* A learner wishes to preserve lecture information for subsequent study while concentrating on the lecturer's explanations.
+
+* *Primary Actor:* Learner.
+
+* *Supporting Actors:* Lecturer and other Recorded Conversation Participants.
+
+* *Preconditions:* The learner is authenticated through the Companion App, and the Doty device is paired and sufficiently charged.
+
+* *Trigger:* The learner wishes to capture an upcoming lecture.
+
+*Main Success Scenario*
+
+. The learner opens the Companion App and declares the conversation setting as Education and specifies the jurisdiction. (F211)
+. The Consent & Compliance Manager determines the applicable regime and presents the recording and consent requirements. (F221)
+. The learner confirms that recording is permitted under the institution's rules and satisfies the applicable participant consent requirements. The system maintains the required consent records. (F222)
+. The learner positions the Doty device appropriately and starts the capture. (F211)
+. The Capture Manager records the lecture while maintaining a clear recording indication. (F212, F213)
+. The learner ends the capture when the lecture concludes, and the recorded audio is transferred for processing. (F211, F214)
+. The Understanding Engine generates a transcript and a summary organized around relevant academic concepts, explanations, and examples. (F231, F232, F233)
+. The Memory Store saves the lecture information, and the learner accesses the resulting study material through the Companion App. (F241, F242)
+
+*Secondary Scenarios*
+
+* 2.1. If the applicable regime cannot be established, recording remains unavailable until the necessary information is provided.
+* 3.1. If institutional rules prohibit recording or the required consent conditions are not satisfied, the system does not initiate the capture.
+* 5.1. If the learner wishes to temporarily suspend recording, the learner pauses the capture and resumes it only when the applicable consent requirements remain satisfied. (F211)
+* 5.2. If connectivity is temporarily unavailable, the device continues recording locally and transfers the audio when connectivity is restored. (F213)
+* 7.1. If portions of the lecture are identified as uncertain, the Understanding Engine marks the corresponding transcript passages. (F231)
+* 8.1. If processing or storage fails, the system reports the failure without presenting the capture as successfully completed. (NF211)
+
+* *Minimal Postcondition:* Recording does not occur when the applicable recording and consent conditions are not satisfied, and incomplete or unsuccessful processing is not presented as completed.
+
+* *Success Postcondition:* The lecture is available in the learner's memory as captured audio, a transcript, and a setting-aware summary suitable for subsequent review.
+
+* *Relevant Non-Functional Requirements:* NF211, NF212, NF221, NF231, NF232, NF241, NF242.
+
+*Justification:* This scenario demonstrates the educational functionality of ACME Doty and supports the learning objectives identified in G.3. Unlike workplace meetings, lecture summaries emphasize academic concepts and explanations rather than primarily focusing on decisions and commitments. The scenario therefore illustrates the importance of adapting conversation processing to the declared setting.
+
+==== (S.4.3) Participant Withdraws Consent
+
+* *Use Case:* UC3
+
+* *Context:* A recorded conversation participant wishes to withdraw consent and exercise control over previously recorded contributions.
+
+* *Primary Actor:* Recorded Conversation Participant.
+
+* *Supporting Actors:* User and other Recorded Conversation Participants.
+
+* *Preconditions:* A conversation capture is active, and the participant previously consented to being recorded.
+
+* *Trigger:* The participant informs the user that they no longer consent to the recording.
+
+*Main Success Scenario*
+
+. The participant communicates their withdrawal of consent to the user.
+. The user stops the capture through the Companion App or directly on the Doty device, and the recording indication becomes inactive. (F211, F212)
+. The user reports the participant's withdrawal through the Companion App, and the Consent & Compliance Manager records the withdrawal and its associated time. (F223)
+. The participant requests the removal of their previously recorded contributions.
+. The Consent & Compliance Manager evaluates the removal request according to the applicable regime and determines that removal is authorized. (F224)
+. The Understanding Engine and Memory Store perform the authorized removal or redaction of the affected audio, transcript, summary, and associated derived information, as applicable. (F234, F243)
+. The system confirms the successful removal to the user, who communicates the outcome to the participant.
+. If the user wishes to continue recording the conversation, a new capture is prepared and recording begins only after the applicable consent requirements have been satisfied for the new capture. (F211, F222)
+
+*Secondary Scenarios*
+
+* 2.1. If smartphone connectivity is unavailable, the user stops recording directly on the Doty device. The withdrawal is registered through the Companion App when communication becomes available.
+* 4.1. If the participant does not request removal and the applicable regime permits retention, the previously recorded contributions are retained and the withdrawal is recorded.
+* 4.2. If the applicable regime requires removal regardless of whether the participant requests it, the system proceeds with the required removal.
+* 5.1. If removal is restricted by the applicable regime, the system informs the user of the restriction and handles the affected information according to the applicable obligations.
+* 6.1. If removing contributions affects the consistency of the summary, the Understanding Engine regenerates the summary from the remaining authorized information. (F232)
+* 6.2. If the removal or redaction operation fails, the system reports the failure without confirming successful removal. The user communicates the failure to the participant, and recording remains inactive.
+* 8.1. If the applicable consent requirements for a new capture are not satisfied, recording remains inactive.
+
+* *Minimal Postcondition:* Once the withdrawal is communicated to the system or recording is stopped by the user, the affected capture is not continued without satisfying applicable consent requirements. Removal is not reported as completed unless it has succeeded.
+
+* *Success Postcondition:* The affected recording has stopped, the withdrawal has been recorded, and the authorized removal operations have been successfully applied to the relevant conversation information.
+
+* *Relevant Non-Functional Requirements:* NF212, NF221, NF232, NF241, NF242, NF252.
+
+*Justification:* This scenario addresses the privacy and trust concerns of recorded conversation participants identified in G.7. It demonstrates how ACME Doty responds to changing consent decisions and handles previously recorded information according to the applicable regime. Appropriate handling of this scenario is essential to maintaining participant trust and supporting the privacy compliance objective identified in G.4.
+
+.Activity diagram for Participant Withdraws Consent
+image::models/withdraw-consent.svg[Consent Withdrawal Activity Diagram, width=95%, align=center]
+
+*Activity Diagram Justification:* This activity diagram illustrates the decisions involved in stopping a capture, recording consent withdrawal, and handling previously recorded contributions according to the applicable regime. It distinguishes authorized removal, restricted removal, permitted retention, and unsuccessful removal operations, clarifying the outcomes of the secondary scenarios. The diagram also demonstrates that recording remains inactive unless the applicable consent requirements for a new capture have been satisfied.
+
+==== (S.4.4) Review and Manage Memory
+
+* *Use Case:* UC4
+
+* *Context:* A user wishes to review previously captured conversations and manage the information retained in their conversation memory.
+
+* *Primary Actor:* User.
+
+* *Supporting Actors:* Recorded Conversation Participants and Authorized Recipients.
+
+* *Preconditions:* The user is authenticated, and their conversation memory contains at least one successfully processed capture.
+
+* *Trigger:* The user wishes to retrieve or manage information from previously captured conversations.
+
+*Main Success Scenario*
+
+. The user opens the Conversation Memory interface in the Companion App.
+. The Memory Store displays the user's stored captures according to the applicable access permissions. (F241, F244)
+. The user searches or organizes the available captures by relevant information, conversation setting, or date. (F242)
+. The user selects a capture and reviews its summary. (F242)
+. The user opens the transcript or audio recording to verify specific conversation information.
+. The user selects a summary to export or share with an authorized recipient. (F242)
+. The system verifies the applicable access and disclosure requirements and completes the permitted export or sharing operation. (F244)
+. The user selects a capture that is no longer needed and requests its deletion. (F242)
+. The Memory Store checks the applicable retention obligations and completes the authorized deletion of the capture and its associated derived information. (F243)
+. The system confirms the completed operation and updates the conversation memory and associated search results.
+
+*Secondary Scenarios*
+
+* 3.1. If no captures match the search criteria, the system informs the user and allows the search criteria to be modified.
+* 4.1. If the selected capture is no longer available or the user lacks permission to access it, the system denies the request.
+* 7.1. If the applicable regime prohibits the requested export or sharing operation, the system prevents the disclosure and informs the user of the restriction.
+* 8.1. If the user cancels the deletion request, the capture remains unchanged.
+* 9.1. If the applicable retention obligations prevent deletion, the system retains the required information and informs the user of the restriction.
+* 9.2. If deletion fails, the system reports the failure without confirming successful deletion.
+
+* *Minimal Postcondition:* Unauthorized access, disclosure, and deletion are prevented, and unsuccessful management operations are not presented as successfully completed.
+
+* *Success Postcondition:* The user has accessed the desired conversation information, and the requested authorized export, sharing, and deletion operations have been completed. Relevant access and disclosure operations are recorded for accountability.
+
+* *Relevant Non-Functional Requirements:* NF221, NF241, NF242.
+
+*Justification:* This scenario demonstrates the persistent and searchable conversation memory that distinguishes ACME Doty from conventional recording devices. It allows users to review important information and manage the conversation information retained by the system. The scenario also illustrates how information accessibility is balanced with ownership, confidentiality, and retention obligations.
+
+==== (S.4.5) Ask Doty a Question
+
+* *Use Case:* UC5
+
+* *Context:* A user wishes to retrieve specific information from previously captured conversations without manually reviewing entire recordings or transcripts.
+
+* *Primary Actor:* User.
+
+* *Supporting Actors:* Recorded Conversation Participants whose information may be retrieved.
+
+* *Preconditions:* The user is authenticated, connectivity required for retrieval is available, and the user's memory contains processed conversation information.
+
+* *Trigger:* The user wishes to retrieve specific information from their conversation memory, such as a previously discussed project deadline.
+
+*Main Success Scenario*
+
+. The user opens the Ask Doty interface in the Companion App.
+. The user enters a natural-language question. (F251)
+. The user selects the search scope: a specific capture, a conversation setting, or their entire conversation memory. (F252)
+. The Retrieval Service searches authorized conversation information within the selected scope. (F251, NF252)
+. The Retrieval Service identifies relevant conversation passages and generates an answer supported by the available information. (F251)
+. The Companion App presents the answer together with references to its supporting conversations and transcript passages. (F253)
+. The user selects a source reference and reviews the corresponding transcript passage to verify the answer. (F253)
+
+*Secondary Scenarios*
+
+* 2.1. If the question is empty, the system requests a valid question before proceeding.
+* 3.1. If the selected capture or setting is unavailable, the system requests a valid search scope.
+* 4.1. If conversation information is outside the authenticated user's memory or selected search scope, the Retrieval Service excludes it from the search results. (NF252)
+* 5.1. If the selected scope contains insufficient information to support an answer, the system communicates this limitation rather than returning an unsupported answer. (F254)
+* 5.2. If retrieval fails because the required service or connectivity is unavailable, the system reports the failure and allows the user to retry.
+* 6.1. If relevant source passages have been identified as uncertain, their uncertainty remains visible when the user reviews them. (F231)
+* 7.1. If the user wishes to ask a follow-up question, the scenario returns to step 2.
+
+* *Minimal Postcondition:* The system does not disclose unauthorized conversation information or present unsupported information as an established fact.
+
+* *Success Postcondition:* The user receives an answer supported by authorized conversation information within the selected scope and can access the corresponding source references for verification.
+
+* *Relevant Non-Functional Requirements:* NF221, NF232, NF251, NF252.
+
+*Justification:* This scenario demonstrates the context-sensitive retrieval functionality identified in G.4, allowing users to obtain relevant information without searching through entire recordings manually. The inclusion of supporting source references enables users to verify generated answers and addresses the risk of inaccurate conversation interpretation identified in P.6. This functionality contributes to the productivity, learning, and information accessibility objectives established in G.3.

@@ -1,0 +1,8 @@
+[#g2,reftext=G.2]
+=== (G.2) Current situation
+
+ifdef::env-draft[]
+TIP: _Current state of processes to be addressed by the project and the resulting system. It describes the current situation, upon which the system is expected to improve_  <<BM22>>
+endif::[]
+
+Users currently rely on various methods to preserve and review information from conversations, including manual note-taking, traditional audio recording, and AI-assisted transcription and summarization tools. Although manual note-taking allows users to select important information, it requires them to divide their attention between listening and writing, which can result in incomplete notes or missed details. Traditional audio recording reduces the need for simultaneous note-taking but requires users to spend considerable time reviewing recordings to locate specific information. Existing AI-assisted tools can generate transcripts and summaries more efficiently, but they may introduce inaccuracies in conversation interpretation and raise privacy concerns when sensitive information is transmitted to external services. These concerns are particularly relevant in educational, workplace, and confidential professional environments, where recording, consent, and information-handling obligations may differ. Consequently, there remains a need for an approach that balances active participation, efficient information retrieval, reliability, and privacy protection.

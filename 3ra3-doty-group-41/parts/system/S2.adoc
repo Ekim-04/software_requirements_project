@@ -1,0 +1,102 @@
+[#s2,reftext=S.2]
+=== (S.2) Functionality
+
+ifdef::env-draft[]
+TIP: _**This is the bulk of the System book, describing elements of functionality (behaviors)**. This chapter corresponds to the traditional view of requirements as defining "**what the system does**”. It is organized as one section, S.2.n, for each of the components identified in <<s1>>, describing the corresponding behaviors (functional and non-functional properties)._  <<BM22>>
+endif::[]
+
+
+
+==== (S.2.1) Capture Manager
+
+===== Functional Requirements
+
+* *Capture Control:* The Capture Manager shall allow users to declare the jurisdiction and setting of a conversation and to start, pause, resume, and end a capture. Recording shall begin or resume only when the applicable consent requirements are satisfied. (F211; FR41)
+
+* *Recording Indication:* The Capture Manager shall provide a persistent and non-intrusive indication of whether recording is active or inactive, allowing users and participants to recognize the recording state without interrupting the conversation. (F212; FR45)
+
+* *Local Audio Retention:* The Capture Manager shall retain captured audio on the Doty device until its successful transfer for processing. Recording shall remain operational when smartphone or network connectivity is temporarily unavailable. (F213; FR41, FR42)
+
+* *Device and App Communication:* The Capture Manager shall exchange recording control commands, capture status, and captured audio between the Doty device and the Companion App. (F214; FR42)
+
+===== Non-Functional Requirements
+
+* *Capture Reliability:* At least 99% of permitted capture attempts for which the user requests completion shall result in successfully recorded, stored, and retrievable conversation information once the required connectivity is available. Failed captures shall be reported to the user and shall not be presented as successfully completed. (NF211; NFR42)
+
+* *Indicator Responsiveness:* The recording indication shall reflect changes between active and inactive recording states within one second, including when a recording is started, paused, resumed, or ended. (NF212; FR45, NFR42)
+
+
+==== (S.2.2) Consent & Compliance Manager
+
+===== Functional Requirements
+
+* *Regime Selection:* The Consent & Compliance Manager shall determine the applicable regime based on the declared jurisdiction and conversation setting. It shall communicate the applicable recording and consent requirements to the user before recording begins. (F221; FR41, NFR41)
+
+* *Consent Recording:* The Consent & Compliance Manager shall maintain records of participant consent decisions, including refusals, where required by the applicable regime, together with the applicable consent form and time of the decision. It shall determine whether the required consent conditions have been satisfied before recording begins. (F222; FR41, NFR41)
+
+* *Consent Withdrawal:* When a participant's withdrawal of consent is reported to the system, the Consent & Compliance Manager shall coordinate the termination of the affected recording and maintain a record of the withdrawal. Users shall be able to stop recording directly on the Doty device when smartphone or network connectivity is unavailable. (F223; FR41, NFR41)
+
+* *Removal Requests:* The Consent & Compliance Manager shall handle requests to remove previously recorded contributions according to the applicable regime. It shall coordinate authorized removal and redaction operations with the Understanding Engine and Memory Store. (F224; FR41, NFR41)
+
+===== Non-Functional Requirements
+
+* *Privacy Compliance:* The Consent & Compliance Manager shall ensure that the collection, processing, storage, access, disclosure, and removal of conversation information comply with the consent and confidentiality obligations of the applicable regime. (NF221; NFR41)
+
+* *Maintainability of Regime Rules:* Authorized HammerCorp personnel shall be able to update regime rules without releasing a new version of the Companion App or Doty device software. Updated rules shall be available to connected devices within 24 hours of publication and applied to subsequent captures following synchronization. (NF222; NFR41)
+
+
+==== (S.2.3) Understanding Engine
+
+===== Functional Requirements
+
+* *Transcription:* The Understanding Engine shall generate transcripts representing the spoken content of captured conversations and distinguish between speakers where possible. Transcript passages identified as uncertain shall be indicated to the user. (F231; FR43)
+
+* *Summary Generation:* The Understanding Engine shall generate concise summaries highlighting relevant information from captured conversations. Summaries shall be based on the recorded conversation and shall not present unsupported information as established fact. (F232; FR43)
+
+* *Setting-Aware Output:* The Understanding Engine shall adapt conversation summaries to the declared setting, highlighting relevant information such as academic concepts and explanations for lectures, or decisions, commitments, and open questions for meetings, where present. (F233; FR43)
+
+* *Redaction:* The Understanding Engine shall remove or redact identified participant contributions from transcripts and associated summaries when authorized by the Consent & Compliance Manager under the applicable regime. (F234; FR41, FR43, NFR41)
+
+===== Non-Functional Requirements
+
+* *Transcript Quality:* The Understanding Engine shall produce transcripts with a word error rate of no more than 10% for recordings of clear speech under agreed reference conditions. (NF231; FR43, NFR42)
+
+* *Provider Data Protection:* Conversation information shall be processed by external speech and language models only under agreements that prohibit its retention beyond the authorized processing period, its reuse for model training or unrelated purposes, and its unauthorized disclosure. (NF232; NFR41)
+
+
+==== (S.2.4) Memory Store
+
+===== Functional Requirements
+
+* *Conversation Storage:* The Memory Store shall maintain each user's captured audio, transcripts, and summaries within their persistent conversation memory, subject to the applicable regime. (F241; FR41)
+
+* *Memory Management:* The Memory Store shall allow authorized users to list, search, organize, and review their stored conversation information. It shall also support permitted export, sharing, and deletion operations. (F242; FR41, FR44, NFR41)
+
+* *Retention and Removal:* The Memory Store shall enforce the retention rules associated with each capture and remove expired information when required. Authorized deletion and redaction operations shall apply to the affected recordings and derived information in accordance with the applicable regime. (F243; FR41, NFR41)
+
+* *Ownership and Access:* The Memory Store shall restrict access to conversation information to its owner and other parties authorized under the applicable regime. All access and disclosure operations shall be recorded for accountability. (F244; NFR41)
+
+===== Non-Functional Requirements
+
+* *Durability and Integrity:* Stored conversation information shall remain intact and available for authorized retrieval throughout its applicable retention period, except when modified or removed through authorized operations. (NF241; NFR42)
+
+* *Encryption:* Conversation information shall be protected by encryption during transmission and storage, including temporary storage on the Doty device. (NF242; NFR41)
+
+
+==== (S.2.5) Retrieval Service
+
+===== Functional Requirements
+
+* *Question Answering:* The Retrieval Service shall allow users to submit natural-language questions and generate answers based on relevant information contained in their stored conversation memories. (F251; FR44)
+
+* *Search Scope:* The Retrieval Service shall allow users to restrict their queries to a selected capture, a selected conversation setting, or their entire conversation memory. (F252; FR44)
+
+* *Source References:* The Retrieval Service shall provide references to the conversations and transcript passages supporting each substantive answer. Users shall be able to access these references to verify the information provided. (F253; FR44)
+
+* *Insufficient Information:* When the selected conversation memory contains insufficient information to support an answer, the Retrieval Service shall inform the user of this limitation rather than provide an unsupported answer. (F254; FR44)
+
+===== Non-Functional Requirements
+
+* *Response Time:* Under defined operating and workload conditions, the Retrieval Service shall provide an answer with its supporting references or an appropriate indication of insufficient information within 10 seconds for at least 95% of submitted queries. (NF251; FR44)
+
+* *Access Limits:* Information retrieved through user queries shall be restricted to the authenticated user's own conversation memory and the selected search scope. (NF252; NFR41)

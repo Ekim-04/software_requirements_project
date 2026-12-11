@@ -1,0 +1,62 @@
+@startuml
+!include ../_style/puml.style
+
+left to right direction
+skinparam nodesep 35
+skinparam ranksep 60
+
+interface CaptureControl {
+  +prepareCapture(setting: Setting, jurisdiction: String, device: Device): Capture
+  +startCapture(capture: Capture): Capture
+  +pauseCapture(capture: Capture): Capture
+  +resumeCapture(capture: Capture): Capture
+  +endCapture(capture: Capture): Capture
+}
+
+interface ConsentRules {
+  +getRegime(jurisdiction: String, setting: Setting): Regime
+  +recordConsent(capture: Capture, participant: Participant, form: ConsentForm, decision: ConsentDecision): Consent
+  +withdrawConsent(capture: Capture, participant: Participant): Consent
+  +requestRemoval(capture: Capture, participant: Participant): boolean
+}
+
+interface ProcessCapture {
+  +process(capture: Capture): Capture
+  +redact(capture: Capture, participant: Participant): Capture
+}
+
+' Domain model classes
+class Capture <<DomainModel>>
+class Device <<DomainModel>>
+class Participant <<DomainModel>>
+class Consent <<DomainModel>>
+class Regime <<DomainModel>>
+
+' Domain model enumerations
+enum Setting <<DomainModel>>
+enum ConsentForm <<DomainModel>>
+enum ConsentDecision <<DomainModel>>
+
+' CaptureControl dependencies
+CaptureControl ..> Capture
+CaptureControl ..> Setting
+CaptureControl ..> Device
+
+' ConsentRules dependencies
+ConsentRules ..> Capture
+ConsentRules ..> Regime
+ConsentRules ..> Setting
+ConsentRules ..> Consent
+ConsentRules ..> ConsentForm
+ConsentRules ..> ConsentDecision
+ConsentRules ..> Participant
+
+' ProcessCapture dependencies
+ProcessCapture ..> Capture
+ProcessCapture ..> Participant
+
+' Layout control
+CaptureControl -[hidden]down- ConsentRules
+ConsentRules -[hidden]down- ProcessCapture
+
+@enduml

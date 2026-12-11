@@ -1,0 +1,14 @@
+@startsalt
+{+
+  <b>Ask Doty
+  ==
+  "What did we agree about the budget?" | [ Ask ]
+  Search in | ^All conversations^
+  ==
+  <b>Answer
+  The budget was capped at the figure agreed in the planning meeting.
+  ..
+  <b>Sources
+  Planning meeting | [ Open passage ]
+}
+@endsalt

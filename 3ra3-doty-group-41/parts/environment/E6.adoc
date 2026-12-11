@@ -1,0 +1,10 @@
+[#e6,reftext=E.6]
+=== (E.6) Invariants
+
+The following environmental conditions remain unchanged following the introduction of ACME Doty:
+
+* *Consent and recording obligations:* Existing requirements concerning recording notification, participant consent, and consent withdrawal remain applicable to recorded conversations. The introduction of Doty does not change the rights and responsibilities of users and participants under the applicable regime.
+
+* *Legal and regulatory obligations:* Conversations and their associated information remain subject to applicable laws and regulations within their jurisdiction and setting. The introduction of Doty does not alter existing legal obligations concerning information collection, retention, access, or disclosure.
+
+* *Professional confidentiality obligations:* Existing duties of confidentiality and applicable legal privileges continue to govern confidential professional communications. Recording or processing such conversations through Doty does not remove the professional obligations associated with their information.

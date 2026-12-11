@@ -1,0 +1,13 @@
+
+[#e2,reftext=E.2]
+=== (E.2) Components
+
+The ACME Doty system interacts with the following external components:
+
+* *Smartphone Platform (iOS and Android):* The companion application relies on smartphone operating systems to provide Bluetooth communication, notifications, network connectivity, and background execution. These services enable users to interact with the Doty device and synchronize captured conversation information with the application. The availability of these services and their associated permissions affect device communication and synchronization, while an ongoing capture can continue independently of the smartphone connection.
+
+* *Cloud Infrastructure:* External cloud infrastructure provides computing and storage resources for hosting Doty's services, processing captured conversations, and maintaining users' persistent memories. These resources support the availability and scalability of conversation storage, processing, and retrieval. The geographical location and security capabilities of the infrastructure are also relevant to applicable privacy and data residency obligations.
+
+* *Speech and Language Models:* External speech recognition and language processing services support the transformation of recorded audio into speaker-attributed transcripts, context-sensitive summaries, and answers to user queries. These services are essential to Doty's conversation understanding and information retrieval capabilities. Since they may process sensitive conversation information, their data-handling practices must be compatible with applicable privacy and confidentiality obligations.
+
+* *Identity Provider:* An external identity provider supports user authentication and identity verification when accessing the companion application and its associated services. Reliable authentication is essential because each user's memory contains personal and potentially confidential conversation information. This component supports the system's ability to restrict access to authorized individuals.

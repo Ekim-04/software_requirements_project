@@ -1,0 +1,88 @@
+@startuml
+!include ../_style/puml.style
+
+top to bottom direction
+skinparam nodesep 85
+skinparam ranksep 55
+skinparam linetype polyline
+
+actor User
+component "Companion App" as App
+
+component "Capture\nManager" as CM
+component "Consent & Compliance\nManager" as CC
+component "Understanding\nEngine" as UE
+component "Memory Store" as MS
+component "Retrieval\nService" as RS
+
+component "Smartphone Platform\n(iOS and Android)" <<external>> as SP
+component "Cloud\nInfrastructure" <<external>> as CI
+component "Speech and\nLanguage Models" <<external>> as SLM
+component "Identity Provider" <<external>> as IDP
+
+interface "Capture\nControl" as CaptureControl
+interface "Consent\nRules" as ConsentRules
+interface "Process\nCapture" as ProcessCapture
+interface "Memory\nAccess" as MemoryAccess
+interface "Ask\nQuestion" as AskQuestion
+
+interface "Mobile\nServices" as MobileServices
+interface "Cloud\nStorage" as CloudStorage
+interface "Cloud\nComputing" as CloudComputing
+interface "Speech\nRecognition" as SpeechRecognition
+interface "Language\nProcessing" as LanguageProcessing
+interface Authenticate
+
+User ..> App
+
+SP -right- MobileServices
+App -[dashed]left-> MobileServices
+App -[dashed]right-> Authenticate
+IDP -left- Authenticate
+
+CM -up- CaptureControl
+CC -up- ConsentRules
+RS -up- AskQuestion
+MS -up- MemoryAccess
+UE -up- ProcessCapture
+
+App ..> CaptureControl
+App ..> ConsentRules
+App ..> AskQuestion
+App ..> MemoryAccess
+
+CM -[norank,dashed]-> ConsentRules
+CM ..> ProcessCapture
+CC -[norank,dashed]-> CaptureControl
+CC ..> ProcessCapture
+CC -[norank,dashed]-> MemoryAccess
+
+UE -[norank,dashed]-> MemoryAccess
+UE ..> SpeechRecognition
+UE ..> LanguageProcessing
+UE -[norank,dashed]-> CloudComputing
+
+RS -[norank,dashed]-> MemoryAccess
+RS ..> LanguageProcessing
+RS ..> CloudComputing
+
+MS ..> CloudStorage
+MS -[norank,dashed]-> Authenticate
+
+SLM -up- SpeechRecognition
+SLM -up- LanguageProcessing
+CI -up- CloudComputing
+CI -up- CloudStorage
+
+' Layout only: keep the core components in a predictable order.
+CaptureControl -[hidden]right- ConsentRules
+ConsentRules -[hidden]right- AskQuestion
+AskQuestion -[hidden]right- MemoryAccess
+CM -[hidden]right- CC
+CC -[hidden]right- RS
+RS -[hidden]right- MS
+SpeechRecognition -[hidden]right- LanguageProcessing
+CloudComputing -[hidden]right- CloudStorage
+SLM -[hidden]right- CI
+
+@enduml

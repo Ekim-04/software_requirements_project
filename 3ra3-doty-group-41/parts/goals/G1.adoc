@@ -1,0 +1,8 @@
+[#g1,reftext=G.1]
+=== (G.1) Context and Overall Objectives
+
+ifdef::env-draft[]
+TIP: _High-level view of the project: organizational context and reason for building a system. It explains why the project is needed, recalls the business context, and presents the general business objectives._  <<BM22>>
+endif::[]
+
+In everyday conversations, individuals often struggle to balance active participation with retaining important information. Whether in workplace meetings, classroom lectures, or confidential professional discussions, taking notes can distract individuals from the conversation and result in important details being missed. To address this problem, HammerCorp Inc. has commissioned ACME to develop Doty, a conversation capture and retrieval system intended for the North American market. Doty aims to reduce users' reliance on manual note-taking by capturing permitted conversations and providing accessible transcripts, concise summaries, and context-sensitive information retrieval. By allowing users to focus on conversations while preserving information for later review, Doty seeks to improve productivity, learning, and information accessibility. From a business perspective, HammerCorp aims to establish Doty as a competitive and trustworthy alternative to conventional recording and note-taking tools, with particular emphasis on usability, reliability, and privacy across its intended environments.

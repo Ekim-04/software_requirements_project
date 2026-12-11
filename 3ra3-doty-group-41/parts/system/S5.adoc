@@ -1,0 +1,180 @@
+[#s5,reftext=S.5]
+=== (S.5) Prioritization
+
+ifdef::env-draft[]
+TIP: _Classification of the behaviors, interfaces and scenarios (<<s2>>, <<s3>> and <<s4>>) by their degree of criticality. It is useful in particular if during the course of the project various pressures force the team to drop certain functions._  <<BM22>>
+endif::[]
+
+==== (S.5.1) Requirements Prioritization
+
+The functional and non-functional requirements identified in S.2 are prioritized using the MoSCoW classification method. This classification guides the development of ACME Doty by distinguishing essential requirements from those that enhance the system but may be scheduled later according to available development resources.
+
+* *Must Have (M):* Requirements essential to the core functionality, reliability, privacy, and security of the system.
+* *Should Have (S):* Important requirements that significantly improve the system but are not indispensable to its initial operation.
+* *Could Have +(C)+:* Desirable requirements that may be implemented if sufficient development resources are available.
+* *Won't Have (W):* Requirements deferred beyond the current release.
+
+.ACME Doty Requirements Prioritization
+[cols="1,2,4,2",options="header"]
+|===
+| Requirement ID | Requirement Name | Requirement Summary | Priority
+
+| F211
+| Capture Control
+| Declare the conversation setting and control the capture lifecycle.
+| Must Have
+
+| F212
+| Recording Indication
+| Clearly and non-intrusively indicate the current recording state.
+| Must Have
+
+| F213
+| Local Holding of Audio
+| Retain captured audio locally during connectivity interruptions.
+| Must Have
+
+| F214
+| Device and App Communication
+| Exchange recording commands and captured audio between the Doty device and Companion App.
+| Must Have
+
+| NF211
+| Capture Reliability
+| Ensure reliable capture completion and accurate failure reporting.
+| Must Have
+
+| NF212
+| Indicator Responsiveness
+| Update the recording indication within the specified response-time limit.
+| Must Have
+
+| F221
+| Regime Selection
+| Determine the applicable recording and consent obligations.
+| Must Have
+
+| F222
+| Consent Recording
+| Record applicable participant consent decisions before recording.
+| Must Have
+
+| F223
+| Consent Withdrawal
+| Stop recording following consent withdrawal and record the withdrawal.
+| Must Have
+
+| F224
+| Removal Requests
+| Handle requests to remove recorded contributions according to the applicable regime.
+| Must Have
+
+| NF221
+| Privacy Compliance
+| Respect applicable privacy, consent, retention, and confidentiality obligations.
+| Must Have
+
+| NF222
+| Maintainable Rules
+| Update regime rules without releasing new application or device software.
+| Should Have
+
+| F231
+| Transcription
+| Generate transcripts and distinguish between speakers where possible.
+| Must Have
+
+| F232
+| Summary
+| Generate concise summaries of relevant conversation information.
+| Must Have
+
+| F233
+| Setting-Aware Output
+| Adapt generated summaries to the declared conversation setting.
+| Should Have
+
+| F234
+| Redaction
+| Perform authorized removal or redaction of recorded contributions.
+| Must Have
+
+| NF231
+| Transcript Quality
+| Satisfy transcription quality criteria and identify uncertain passages.
+| Must Have
+
+| NF232
+| Provider Data Protection
+| Prevent unauthorized retention, reuse, and disclosure by external processing providers.
+| Must Have
+
+| F241
+| Storage
+| Store captured audio, transcripts, and summaries in the user's memory.
+| Must Have
+
+| F242
+| Management
+| Allow authorized users to access and manage their conversation information.
+| Must Have
+
+| F243
+| Retention
+| Apply retention obligations and perform authorized deletion.
+| Must Have
+
+| F244
+| Ownership and Access
+| Restrict access to authorized parties and maintain access records.
+| Must Have
+
+| NF241
+| Durability and Integrity
+| Prevent unauthorized loss or modification of stored conversation information.
+| Must Have
+
+| NF242
+| Encryption
+| Protect conversation information through encryption in transit and at rest.
+| Must Have
+
+| F251
+| Question Answering
+| Answer natural-language questions using stored conversation information.
+| Must Have
+
+| F252
+| Search Scope
+| Allow users to restrict questions to a selected capture, setting, or their entire memory.
+| Should Have
+
+| F253
+| Source References
+| Provide references to supporting conversations and transcript passages.
+| Must Have
+
+| F254
+| No Answer Found
+| Communicate insufficient information rather than generate unsupported answers.
+| Must Have
+
+| NF251
+| Response Time
+| Satisfy the specified query response-time criteria.
+| Should Have
+
+| NF252
+| Access Limits
+| Prevent retrieval of unauthorized or out-of-scope conversation information.
+| Must Have
+
+|===
+
+==== (S.5.2) Security Concerns in Prioritization
+
+Security and privacy concerns play a fundamental role in the prioritization of ACME Doty because the system captures, processes, and stores potentially sensitive conversations involving both users and recorded conversation participants. Unauthorized recording, inappropriate disclosure, inaccurate representation of conversation information, and unauthorized access could undermine stakeholder trust and result in violations of applicable privacy and confidentiality obligations. Consequently, requirements associated with recording indication (F212, NF212), consent management (F221–F224), privacy compliance (NF221), authorized redaction and retention (F234, F243), access control (F244, NF252), provider data protection (NF232), data integrity (NF241), and encryption (NF242) are classified as Must Have. Source references (F253) and the handling of unsupported questions (F254) are also prioritized to reduce the risk of users relying on inaccurate conversation information. These safeguards must be incorporated throughout development rather than deferred until after the core functionality has been implemented.
+
+==== (S.5.3) Justification of Prioritization
+
+The prioritization of requirements is guided by the expected benefits identified in G.3, the high-level functionalities established in G.4, and the detailed usage scenarios described in S.4. Requirements necessary to establish the core workflow of capturing, understanding, storing, and retrieving conversation information are classified as Must Have, together with requirements essential to privacy, security, and reliability. Requirements such as setting-aware output (F233), configurable search scopes (F252), maintainable regime updates (NF222), and query response-time optimization (NF251) are classified as Should Have because they improve adaptability, usability, and operational efficiency beyond the fundamental workflow. Regardless of the implementation schedule, the system must continue to enforce current applicable regime rules and restrict retrieval to authorized information. No requirements are currently classified as Could Have or Won't Have because the requirements defined in S.2 already represent a focused set of capabilities supporting the principal system objectives. This prioritization provides a foundation for incremental development and the delivery of a Minimum Viable Product while preserving essential privacy and security safeguards.

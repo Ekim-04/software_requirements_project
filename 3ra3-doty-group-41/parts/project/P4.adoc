@@ -1,0 +1,170 @@
+[#p4,reftext=P.4]
+=== (P.4) Tasks and deliverables
+
+ifdef::env-draft[]
+TIP: _**This is the core of the Project book**. It details the individual tasks listed under <<p3>> and their expected outcomes. It define the project's main activities and the results they must produce, associated with the milestone dates defined in <<p3>>._  <<BM22>>
+endif::[]
+
+
+
+==== (P.4.1) Sprint 1 Backlog: Capture a Meeting End to End
+
+*Target Completion:* January 31, 2027.
+
+The following backlog decomposes the first three epics identified in <<p3>> into individual user stories, using the personas defined in <<g7>> and the requirements established in <<s2>>. The backlog focuses on delivering the Minimum Viable Product described in P.3 while maintaining the applicable privacy, security, and consent obligations.
+
+===== Business Value Scale
+
+Business value is assessed on a scale from 1 to 5, reflecting the relative contribution of each user story to stakeholder needs, business objectives, and the viability of the product.
+
+* *5:* Direct contribution to core business objectives or critical safeguards.
+* *4:* High-value supporting functionality that contributes significantly to the product.
+* *3:* Meaningful improvement to quality or user experience.
+* *2:* Limited additional business value.
+* *1:* Minimal immediate business value.
+
+Business value represents relative importance and does not override mandatory requirements or the prioritization established in S.5.
+
+===== Story Point Scale
+
+Story points follow the Fibonacci sequence to represent the relative effort, complexity, and uncertainty associated with implementing each user story.
+
+* *2 points:* A simple task with limited complexity and few dependencies.
+* *3 points:* A straightforward feature requiring limited integration.
+* *5 points:* A moderately complex feature involving multiple operations or component interactions.
+* *8 points:* A complex feature requiring substantial integration, validation, or uncertainty management.
+* *13 points:* A highly complex feature involving extensive dependencies and significant implementation uncertainty.
+
+===== Epic 1: Onboarding and Pairing
+
+[cols="8,2,2",options="header"]
+|===
+| User Story | Business Value | Story Points
+
+| As Sofia, I want to authenticate myself through the Companion App so that I can securely access my own conversation memory.
+| 4
+| 3
+
+| As Sofia, I want to pair my Doty device with the Companion App so that I can control captures and transfer recorded audio. (F214)
+| 4
+| 3
+
+| As Sofia, I want access to my conversation information to be restricted to myself and other authorized parties so that my conversations remain private. (F244)
+| 5
+| 5
+
+| As Adren, I want conversation information to be encrypted during transmission and storage, including temporary device storage, so that unauthorized parties cannot readily access sensitive information. (NF242)
+| 5
+| 5
+
+| *Epic 1 Total*
+|
+| *16*
+|===
+
+===== Epic 2: Consented Capture
+
+[cols="8,2,2",options="header"]
+|===
+| User Story | Business Value | Story Points
+
+| As Sofia, I want to declare the conversation setting and jurisdiction and receive the applicable recording and consent requirements so that I can capture meetings under the appropriate regime. (F211, F221)
+| 5
+| 5
+
+| As Emma, I want recording to remain unavailable when the applicable regime cannot be established so that my contributions are not captured under uncertain recording obligations. (F211, F221)
+| 4
+| 3
+
+| As Emma, I want my applicable consent decisions, including refusals where required, to be recorded before a capture begins so that my recording preferences are respected. (F222)
+| 5
+| 3
+
+| As Sofia, I want to start, pause, resume, and end permitted captures while retaining recorded audio until successful transfer so that I can control which parts of a meeting are recorded. (F211, F213, F214)
+| 5
+| 5
+
+| As Emma, I want a clear recording indication that reflects recording-state changes within one second so that I know whether my contributions are being captured. (F212, NF212)
+| 5
+| 3
+
+| As Emma, I want recording to stop when I withdraw my consent and the withdrawal to be recorded, including when the device is disconnected from the Companion App, so that my decision is respected. (F223)
+| 5
+| 5
+
+| As Emma, I want my previously recorded contributions and affected derived information to be removed or redacted when authorized or required by the applicable regime so that my privacy rights are respected. (F224, F234, F243)
+| 5
+| 8
+
+| As Adren, I want recording, consent, retention, and removal obligations to be enforced throughout the capture lifecycle so that the MVP respects the applicable regime. (F243, NF221)
+| 5
+| 5
+
+| *Epic 2 Total*
+|
+| *37*
+|===
+
+===== Epic 3: First Insight and Memory
+
+[cols="8,2,2",options="header"]
+|===
+| User Story | Business Value | Story Points
+
+| As Sofia, I want a transcript of my meeting that distinguishes speakers where possible and satisfies the defined transcription quality criterion so that I can review what was said. (F231, NF231)
+| 5
+| 8
+
+| As Sofia, I want uncertain transcript passages to be visibly identified so that I can verify information before relying on it. (F231)
+| 3
+| 3
+
+| As Sofia, I want a concise summary grounded in my recorded meeting so that I can review important conversation information without reading the entire transcript. (F232)
+| 5
+| 5
+
+| As Sofia, I want my captured audio, transcripts, and summaries to be securely stored, listed, and retrievable through my conversation memory so that I can revisit previous meetings. (F241, F242)
+| 5
+| 5
+
+| As Sofia, I want recording, processing, and storage failures to be reported accurately so that I never mistake an unsuccessful capture for a completed one. (NF211)
+| 4
+| 3
+
+| As Adren, I want external speech and language model providers to satisfy the defined data protection obligations so that conversation information is not retained, reused, or disclosed without authorization. (NF232)
+| 5
+| 3
+
+| As Sofia, I want my stored conversation information to remain intact and retrievable throughout its applicable retention period so that I can depend on my conversation memory. (NF241)
+| 4
+| 5
+
+| *Epic 3 Total*
+|
+| *32*
+|===
+
+==== (P.4.2) Sprint 1 Deliverables Summary
+
+[cols="3,1,5",options="header"]
+|===
+| Epic | Total Points | Key Outcome
+
+| Epic 1: Onboarding and Pairing
+| 16
+| Authenticated access, device pairing, authorization, and encrypted conversation information.
+
+| Epic 2: Consented Capture
+| 37
+| Controlled meeting capture under a supported regime, with consent recording, recording indication, withdrawal handling, and applicable removal and retention obligations.
+
+| Epic 3: First Insight and Memory
+| 32
+| Conversation transcripts, grounded summaries, uncertainty indications, secure and reliable memory storage, and accurate failure reporting.
+
+| *Sprint Total*
+| *85*
+| *MVP: An authenticated user can capture a permitted meeting and securely retrieve its audio, transcript, and summary while respecting applicable privacy and consent obligations.*
+|===
+
+The first sprint concentrates on high-business-value stories required to establish the end-to-end meeting capture workflow described in S.4.1 and the essential safeguards identified in S.5. Core conversation functionalities and critical safeguards receive the highest business values, while supporting functionalities and quality improvements receive relatively lower values. Nevertheless, all mandatory requirements applicable to the MVP must be satisfied regardless of their assigned business values. Advanced question answering, additional conversation settings, extended memory management, and enhanced offline resilience are scheduled for subsequent sprints. The proposed story-point estimates will be refined by the development team during sprint planning, and the actual completed effort will inform future sprint capacity estimates.

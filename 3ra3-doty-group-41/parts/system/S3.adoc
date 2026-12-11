@@ -1,0 +1,63 @@
+[#s3,reftext=S.3]
+=== (S.3) Interfaces
+
+ifdef::env-draft[]
+TIP: _How the system makes the functionality of <<s2>> available to the rest of the world, particularly user interfaces and program interfaces (APIs). It specifies how that functionality will be made available to the rest of the world, including people (users) and other systems. These are interfaces provided by the system to the outside; the other way around, interfaces from other systems, which the system may use, are specified in <<e2>>._  <<BM22>>
+endif::[]
+
+
+==== (S.3.1) Application Programming Interfaces (APIs)
+
+The *ACME Doty* system provides two principal APIs for accessing and retrieving conversation information: `MemoryAccess` and `AskQuestion`. These interfaces allow authorized client applications, primarily the Companion App, to interact with users' conversation memories and retrieve relevant information.
+
+Access to both interfaces is subject to authentication, authorization, and the applicable regime. Other component interfaces identified in S.1 support recording control, consent management, and internal conversation processing.
+
+===== (S.3.1.1) MemoryAccess Interface
+
+*Description*
+
+The `MemoryAccess` interface is provided by the Memory Store and enables authorized access to persistent conversation information. It supports the retrieval and management of captured audio, transcripts, and summaries while respecting applicable ownership, retention, and confidentiality requirements.
+
+*Methods*
+
+The `listCaptures`, `searchCaptures`, and `organizeCaptures` methods allow users to browse, search, and organize their conversation memories. The `getCapture` method retrieves a specific capture using its identifier, while the `exportSummary` method retrieves its summary for export. The `shareCapture` and `deleteCapture` methods support authorized sharing and deletion operations and return whether the requested operation was successful.
+
+===== (S.3.1.2) AskQuestion Interface
+
+*Description*
+
+The `AskQuestion` interface is provided by the Retrieval Service and enables context-sensitive information retrieval through natural-language questions. It allows learners, workplace users, and confidential professionals to retrieve relevant information without manually reviewing entire recordings or transcripts.
+
+*Methods*
+
+The `ask` method receives a natural-language question and a search scope, allowing the search to be restricted to a selected capture, a conversation setting, or the user's entire conversation memory. It returns a `Query` containing the answer and references to supporting transcript passages, where available. When insufficient information exists within the selected scope, the interface communicates this limitation rather than returning an unsupported answer.
+
+.ACME Doty API UML Class Diagram
+image::models/memory-interfaces.svg[ACME Doty APIs, width=100%, align=center]
+
+The class diagram illustrates the operations provided by both interfaces and their dependencies on the domain concepts established in E.1.2. All operations involving conversation information are subject to the applicable access and privacy requirements.
+
+==== (S.3.2) Wireframe Mockups
+
+The ACME Doty system focuses on three critical user interfaces: conversation capture, conversation memory management, and context-sensitive information retrieval. The following low-fidelity wireframes illustrate how users interact with these functionalities through the Companion App.
+
+===== (S.3.2.1) Conversation Capture Wireframe
+
+User stakeholders, including learners (Tommy), workplace users (Sofia), and confidential professionals (Smith), interact with this interface to initiate and manage conversation captures. Before recording begins, users declare the conversation setting and jurisdiction, review the applicable consent requirements, and confirm that the required conditions have been satisfied. During recording, the interface displays the current recording status and provides controls to pause, resume, or end the capture. This interface also addresses the privacy concerns of recorded participants (Emma) by supporting transparent recording and consent management.
+
+.ACME Doty Conversation Capture Wireframe
+image::mockups/capture-wireframe.png[Conversation Capture Wireframe, width=95%, align=center]
+
+===== (S.3.2.2) Conversation Memory Wireframe
+
+User stakeholders interact with this interface to access and manage their previously captured conversations. Users can browse, search, and filter their conversation memories according to the conversation setting and date, and select individual captures to review their recordings, transcripts, and summaries. The interface also provides options for exporting, sharing, and deleting conversation information, subject to the applicable regime. This allows users to retrieve important information efficiently while maintaining control over their stored conversation information.
+
+.ACME Doty Conversation Memory Wireframe
+image::mockups/memory-wireframe.png[Conversation Memory Wireframe, width=95%, align=center]
+
+===== (S.3.2.3) Ask Doty Wireframe
+
+User stakeholders interact with this interface to retrieve relevant information from their conversation memories through natural-language questions. Users can enter a question and restrict the search to a selected capture, a conversation setting, or their entire memory. The interface presents the resulting answer alongside references to supporting transcript passages, allowing users to verify the information provided. When insufficient information is available, the interface communicates this limitation to the user.
+
+.ACME Doty Ask Doty Wireframe
+image::mockups/ask-wireframe.png[Ask Doty Wireframe, width=50%, align=center]

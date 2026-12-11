@@ -1,0 +1,25 @@
+
+[discrete]
+=== Control Information
+
+.{project-title} -- Versioning Information -- Project Book
+[cols="^1,^1,^2,^2,^2,^2"]
+|===
+|Section | Version | Lead | Delivered | Reviewer | Approved
+
+| **<<p1>>** | N/A | N/A | N/A | N/A | N/A
+
+| **<<p2>>** | N/A | N/A | N/A | N/A | N/A
+
+| **<<p3>>** | 1 | ML | December 10, 2026 | CK | December 10, 2026
+
+| **<<p4>>** | 1 | ML | December 10, 2026 | CK | December 10, 2026
+
+| **<<p5>>** | N/A | N/A | N/A | N/A | N/A
+
+.2+| **<<p6>>** | 1 | ML | October 16, 2026 | CK | October 16, 2026
+| 2 | ML | December 10, 2026 | CK | December 10, 2026
+
+.2+| **<<p7>>** | 1 | ML | October 14, 2026 | CK | October 14, 2026
+| 2 | ML | December 10, 2026 | CK | December 10, 2026
+|===

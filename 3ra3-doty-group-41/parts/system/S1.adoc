@@ -1,0 +1,25 @@
+[#s1,reftext=S.1]
+=== (S.1) Components
+
+ifdef::env-draft[]
+TIP: _Overall structure expressed by the list of major software and, if applicable, hardware parts._  <<BM22>>
+endif::[]
+
+
+The essential business components of the *ACME Doty* system include:
+
+* *Capture Manager:* This component is responsible for managing the lifecycle of conversation captures, including setting declaration, recording control, recording indication, and temporary retention of captured audio. It exposes the *CaptureControl* interface, allowing the Companion App to control recordings and communicate with the Doty device. It interacts with the Consent & Compliance Manager to determine applicable recording obligations and with the Understanding Engine to initiate conversation processing. Its responsibilities also include maintaining recording functionality when smartphone or network connectivity is temporarily unavailable.
+
+* *Consent & Compliance Manager:* This component manages consent records and the applicable recording and privacy obligations associated with each conversation's jurisdiction and setting. It exposes the *ConsentRules* interface, which provides applicable consent requirements and supports the management of participant consent, withdrawals, and removal requests. It interacts with the Capture Manager to stop recordings upon consent withdrawal and with the Understanding Engine and Memory Store to handle previously recorded contributions according to the applicable regime.
+
+* *Understanding Engine:* This component is responsible for transforming captured audio into speaker-attributed transcripts and summaries adapted to the conversation setting. It exposes the *ProcessCapture* interface and integrates with external Speech and Language Models through the *SpeechRecognition* and *LanguageProcessing* interfaces. It also interacts with Cloud Infrastructure for processing resources and the Memory Store for retaining processed conversation information. Additionally, it supports the removal of participant contributions from transcripts and summaries when required by the applicable regime.
+
+* *Memory Store:* This component manages users' persistent conversation memories, including audio recordings, transcripts, and summaries. It exposes the *MemoryAccess* interface, allowing authorized access, organization, sharing, retention, and deletion of conversation information. It interacts with external Cloud Infrastructure through the *CloudStorage* interface and the Identity Provider through the *Authenticate* interface to support storage and controlled access to sensitive conversation information.
+
+* *Retrieval Service:* This component is responsible for context-sensitive retrieval of information from users' conversation memories. It exposes the *AskQuestion* interface, enabling users to submit natural-language questions within a selected search scope. It interacts with the Memory Store, external Speech and Language Models, and Cloud Infrastructure to retrieve relevant conversation information and generate answers. Responses include references to supporting transcript passages, allowing users to verify the information provided.
+
+*Companion App (non-business component):* The Companion App provides the primary means through which users interact with ACME Doty. It communicates with the business components to support recording control, consent management, memory management, and information retrieval. It also interacts with the external Smartphone Platform and Identity Provider through the *MobileServices* and *Authenticate* interfaces, respectively.
+
+.Components within the ACME Doty system
+image::mockups/components.png[Component Diagram, width=100%, align=center]
+

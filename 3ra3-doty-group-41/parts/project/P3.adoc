@@ -1,0 +1,61 @@
+[#p3,reftext=P.3]
+=== (P.3) Schedule and milestones
+
+ifdef::env-draft[]
+TIP: _List of tasks to be carried out and their scheduling. It defines the project's key dates._  <<BM22>>
+endif::[]
+
+
+Development is organized into four consecutive sprints of one month each, beginning in January 2027. The epics associated with each sprint are guided by the requirements prioritization established in <<s5>> and the detailed usage scenarios identified in <<s4>>. Each sprint concludes with a working increment that will be reviewed with HammerCorp.
+
+==== (P.3.1) Sprint 1 (January) -- Capture a Meeting End to End
+
+*Primary Components:* Capture Manager, Consent & Compliance Manager, Understanding Engine, Memory Store.
+
+* *Epic 1: Onboarding and Pairing* -- As Sofia, I want to authenticate myself, pair my Doty device with the Companion App, and access a private and encrypted conversation memory so that I can capture meetings with confidence.
+
+* *Epic 2: Consented Capture* -- As Sofia, I want to establish the applicable recording and consent requirements, control a meeting capture, and provide a clear recording indication while respecting consent withdrawal and applicable removal obligations so that participants such as Emma can trust the recording process.
+
+* *Epic 3: First Insight and Memory* -- As Sofia, I want to receive a transcript and summary of my meeting, securely retrieve them from my memory, and be informed of unsuccessful captures so that I can review what was said and decided without continuously taking notes.
+
+*Milestone:* Delivery of a Minimum Viable Product supporting the end-to-end meeting capture scenario described in S.4.1 within a limited supported regime.
+
+*Justification: Minimum Viable Product (MVP)*
+
+The first sprint delivers a Minimum Viable Product by implementing the essential workflow of capturing, understanding, and remembering conversations, as described in S.4.1. Sofia can authenticate herself, establish the applicable recording obligations, capture a permitted meeting, and retrieve its transcript and summary from her conversation memory. Participants such as Emma are protected through recording indications, consent withdrawal handling, and applicable removal and retention obligations, while conversation information is protected through encryption and access control. The product is minimal because its initial scope focuses on workplace meetings under a limited supported regime, without advanced question answering, specialized educational summaries, or additional memory management capabilities. It is viable because it delivers the principal benefits of ACME Doty, including Conversation Insight (FR43) and Passive Indication (FR45), while allowing stakeholders to evaluate the core experience and provide feedback for subsequent sprints.
+
+==== (P.3.2) Sprint 2 (February) -- Retrieval and Memory Management
+
+*Primary Components:* Retrieval Service, Memory Store, Capture Manager.
+
+* *Epic 4: Ask Doty* -- As Sofia, I want to ask questions about a selected capture, conversation setting, or my entire authorized memory and receive answers with supporting references or an indication of insufficient information so that I can retrieve reliable conversation information efficiently.
+
+* *Epic 5: Memory Management* -- As Tommy, I want to search, organize, review, export, share, and delete my captures according to the applicable regime so that I can maintain control over my conversation memory.
+
+* *Epic 6: Reliable Capture* -- As Sofia, I want permitted recording to continue during temporary connectivity interruptions and retained audio to be transferred once connectivity is restored so that conversation information is not unnecessarily lost.
+
+*Milestone:* Delivery of natural-language conversation retrieval, extended memory management, and improved capture resilience.
+
+==== (P.3.3) Sprint 3 (March) -- Education and Extended Consent Management
+
+*Primary Components:* Understanding Engine, Consent & Compliance Manager, Memory Store.
+
+* *Epic 7: Lecture Capture* -- As Tommy, I want to capture permitted lectures and receive summaries organized around important concepts and explanations so that I can concentrate during lectures and review educational material afterwards.
+
+* *Epic 8: Extended Consent and Removal Management* -- As Emma, I want withdrawal decisions and authorized removal requests to be handled consistently across supported conversation settings, including affected transcripts, summaries, and retrieval information, so that my contributions remain protected according to the applicable obligations.
+
+* *Epic 9: Regime Updates* -- As Adren, I want authorized updates to jurisdiction-specific and setting-specific regime rules to be distributed without a new application or device software release so that Doty can adapt to changing recording and privacy obligations.
+
+*Milestone:* Delivery of educational conversation support, extended consent and removal management, and maintainable regime updates.
+
+==== (P.3.4) Sprint 4 (April) -- Confidential Practice and Acceptance
+
+*Primary Components:* All business components, with particular emphasis on the Consent & Compliance Manager and Memory Store.
+
+* *Epic 10: Confidential Practice* -- As Smith, I want Doty to enforce the applicable consent, confidentiality, access, disclosure, and retention obligations of professional conversations so that I can use the system without compromising my professional responsibilities.
+
+* *Epic 11: System Hardening* -- As Adren, I want the system's security, privacy, reliability, transcription quality, and response time to be evaluated and refined against the fit criteria established in <<s6>> so that the product satisfies its defined acceptance conditions.
+
+* *Epic 12: Acceptance and Launch Readiness* -- As Adren, I want stakeholder acceptance testing and acceptance workshops to evaluate the completed system against its expected benefits and functional requirements so that HammerCorp can determine whether the product is ready for launch.
+
+*Milestone:* Delivery of confidential practice support and completion of system verification and stakeholder acceptance activities, with release conditional on satisfying the applicable acceptance criteria.

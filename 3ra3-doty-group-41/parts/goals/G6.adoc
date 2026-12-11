@@ -1,0 +1,16 @@
+[#g6,reftext=G.6]
+=== (G.6) Limitations and Exclusions
+
+ifdef::env-draft[]
+TIP: _Aspects that the system need not address. It states what the system will not do. This chapter addresses a key quality attribute of good requirements: the requirements must be delimited (or “scoped”). <<g6>> is not, however, the place for an analysis of risks and obstacles, which pertain to the project rather than the goals and correspondingly appears in chapter <<p6>>._  <<BM22>>
+endif::[]
+
+
+The following limitations and exclusions define the boundaries
+of ACME Doty's functionality:
+
+* *Conversation Interpretation Accuracy:* The system cannot guarantee completely accurate transcription, speaker identification, summarization, or information retrieval in all circumstances. Factors such as background noise, overlapping speech, different accents, and ambiguous expressions may affect the accuracy of generated information. Users should verify important information against the original conversation sources when necessary.
+
+* *Professional Judgment and Decision-Making:* The system will not provide professional legal, medical, or financial advice or replace the judgment of qualified professionals. Although Doty supports the recording, summarization, and retrieval of confidential conversations, professional decisions and interpretations remain the responsibility of the users.
+
+* *Recording Permission and Consent Responsibility:* The system will not independently determine whether every conversation is legally permitted to be recorded. Users remain responsible for obtaining the required consent and confirming that recording is permitted within the applicable jurisdiction and conversation setting. Doty will support these responsibilities through recording indications, consent-related functionality, and applicable information-handling safeguards.

@@ -1,0 +1,27 @@
+
+[discrete]
+=== Control Information
+
+.{project-title} -- Versioning Information -- Environment Book
+[cols="^1,^1,^2,^2,^2,^2"]
+|===
+|Section | Version | Lead | Delivered | Reviewer | Approved
+
+.2+| **<<e1>>** | 1 | CK | October 18, 2026 | ML | October 18, 2026
+| 2 | ML | December 10, 2026 | CK | December 10, 2026
+
+.2+| **<<e2>>** | 1 | CK | December 10, 2026 | ML | December 10, 2026
+| 2 | ML | December 10, 2026 | CK | December 10, 2026
+
+.2+| **<<e3>>** | 1 | CK | December 10, 2026 | ML | December 10, 2026
+| 2 | ML | December 10, 2026 | CK | December 10, 2026
+
+.2+| **<<e4>>** | 1 | CK | December 10, 2026 | ML | December 10, 2026
+| 2 | ML | December 10, 2026 | CK | December 10, 2026
+
+.2+| **<<e5>>** | 1 | CK | October 18, 2026 | ML | October 18, 2026
+| 2 | ML | December 10, 2026 | CK | December 10, 2026
+
+.2+| **<<e6>>** | 1 | CK | October 18, 2026 | ML | October 18, 2026
+| 2 | ML | December 10, 2026 | CK | December 10, 2026
+|===

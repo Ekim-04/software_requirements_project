@@ -1,0 +1,12 @@
+[#e5,reftext=E.5]
+=== (E.5) Effects
+
+Possible effects of ACME Doty include:
+
+* *Changes in conversation behaviour:* Participants who are aware that their conversations are being recorded may become more cautious about what they disclose. This may reduce the openness and spontaneity of discussions, particularly in sensitive or confidential settings.
+
+* *Increased accumulation of sensitive information:* Recording conversations and retaining their derived information may increase the amount of sensitive information held by individuals and organizations. Consequently, existing information management practices may need to adapt to address additional privacy, confidentiality, and data security concerns.
+
+* *Reduced reliance on manual note-taking:* Users may spend less time taking notes during meetings, lectures, and confidential professional discussions. This may allow them to participate more actively in conversations while maintaining access to important information for later review.
+
+

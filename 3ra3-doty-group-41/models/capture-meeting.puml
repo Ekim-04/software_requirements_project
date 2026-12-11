@@ -1,0 +1,110 @@
+@startuml
+!include ../_style/puml.style
+
+start
+
+:User declares the conversation setting
+as Meeting and specifies the jurisdiction;
+
+:Determine the applicable regime;
+
+if (Applicable regime established?) then (no)
+  :Request clarification of
+  jurisdiction or setting;
+  note right: Secondary Scenario 2.1
+
+  if (Applicable regime now established?) then (no)
+    :Prevent recording;
+    stop
+  else (yes)
+  endif
+else (yes)
+endif
+
+:Present recording and consent requirements;
+
+:User informs participants and
+obtains the required consent;
+
+:Record applicable consent decisions;
+
+if (Consent requirements satisfied?) then (no)
+  :Prevent recording from starting;
+  note right: Secondary Scenario 3.1
+  stop
+else (yes)
+endif
+
+:Start capture and activate
+the recording indication;
+
+:The meeting takes place while
+the device records audio;
+
+if (Connectivity lost?) then (yes)
+  :Continue recording and
+  retain audio locally;
+  note right: Secondary Scenario 5.1
+else (no)
+endif
+
+if (Participant withdraws consent?) then (yes)
+  :Handle consent withdrawal
+  according to S.4.3;
+  note right: Secondary Scenario 5.2
+  stop
+else (no)
+endif
+
+:User ends the capture;
+
+:Deactivate recording indication;
+
+if (Recording succeeded?) then (no)
+  :Report capture failure;
+  note right: Secondary Scenario 8.1
+  stop
+else (yes)
+endif
+
+if (Connectivity available?) then (no)
+  :Retain audio locally and
+  mark processing as pending;
+  note right: Secondary Scenario 6.1
+  :Wait until connectivity is restored;
+else (yes)
+endif
+
+:Transfer captured audio for processing;
+
+:Generate transcript and
+setting-aware summary;
+
+if (Processing succeeded?) then (no)
+  :Report processing failure;
+  note right: Secondary Scenario 8.1
+  stop
+else (yes)
+endif
+
+if (Uncertain passages identified?) then (yes)
+  :Mark uncertain transcript passages;
+  note right: Secondary Scenario 7.1
+else (no)
+endif
+
+:Store audio, transcript and summary
+in the user's memory;
+
+if (Storage succeeded?) then (yes)
+  :Confirm successful completion;
+  :Make meeting information
+  available to the user;
+else (no)
+  :Report storage failure;
+  note right: Secondary Scenario 8.1
+endif
+
+stop
+
+@enduml

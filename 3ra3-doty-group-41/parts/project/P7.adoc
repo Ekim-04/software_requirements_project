@@ -1,0 +1,29 @@
+[#p7,reftext=P.7]
+=== (P.7) Requirements process and report
+
+ifdef::env-draft[]
+TIP: _Initially, description of what the requirements process will be; later, report on its steps. It starts out as a plan for conducting the requirements elicitation process, but is meant to be updated as part of that process so that it includes the key lessons of elicitation._  <<BM22>>
+endif::[]
+
+
+Interviews will be conducted with the direct stakeholders identified in G.7 to better understand their needs, expectations, and concerns regarding ACME Doty. For each stakeholder, the interview type and the most important question are identified below.
+
+- **Learner / Student (Tommy):**
+  - **Interview Type: Open.** The objective is to understand how students currently capture and review information from lectures and other educational conversations. An open interview allows students to describe their individual learning habits, difficulties, and expectations without being restricted to predefined responses.
+  - **Question:** "What information do you usually try to record during lectures, and what difficulties do you experience when reviewing it afterwards?" This question helps identify the academic information that students consider most valuable. The responses can guide the development of transcript, summarization, and information retrieval capabilities.
+
+- **Workplace User (Sofia):**
+  - **Interview Type: Open.** The objective is to understand how workplace users manage information discussed during meetings and collaborative activities. An open interview allows users to describe different professional workflows and challenges related to retaining and retrieving conversation information.
+  - **Question:** "After attending a workplace meeting, what information do you most frequently need to retrieve, and what difficulties do you currently encounter when finding it?" This question helps identify the types of information that should be emphasized in meeting summaries and retrieval results. It also provides insight into how Doty could support workplace coordination and productivity.
+
+- **Confidential Professional (Smith):**
+  - **Interview Type: Open.** The objective is to understand the confidentiality, consent, and information-handling concerns that arise in professional conversations. An open interview is appropriate because confidentiality obligations and professional practices may vary across different environments.
+  - **Question:** "What conditions would need to be satisfied for you to feel comfortable recording, storing, and retrieving information from confidential professional conversations?" This question helps identify privacy, access control, consent, and information retention requirements. The responses can guide the development of functionality that supports professional confidentiality obligations.
+
+- **Recorded Conversation Participant (Emma):**
+  - **Interview Type: Open.** The objective is to understand the expectations and concerns of individuals whose conversations may be recorded by another person using Doty. An open interview allows participants to express their privacy concerns and expectations regarding recording notifications, consent, and control over their recorded information.
+  - **Question:** "If someone wanted to record a conversation involving you using Doty, how would you expect to be notified, and what control would you expect to have over granting or withdrawing consent and handling information already recorded?" This question helps identify participant expectations before, during, and after a recording. The responses can guide the design of recording indications, consent withdrawal procedures, and the handling of previously recorded contributions.
+
+- **HammerCorp Inc. Representative (Adren):**
+  - **Interview Type: Closed.** The objective is to obtain structured information about HammerCorp's business priorities and expectations for Doty. A closed interview allows the client to evaluate and rank predefined objectives, supporting clearer prioritization of requirements.
+  - **Question:** "How would you rank the workplace, educational, and confidential professional markets in order of commercial priority for Doty's initial release?" This question helps establish which target environments should receive greater attention during development. The responses can support requirement prioritization and ensure that development decisions align with HammerCorp's business objectives.

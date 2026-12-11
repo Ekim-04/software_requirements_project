@@ -1,0 +1,10 @@
+[#e3,reftext=E.3]
+=== (E.3) Constraints
+
+The ACME Doty system is subject to the following constraints:
+
+* *Recording and Consent Regulations:* The system must operate within the recording and consent regulations applicable to the jurisdiction and setting of each capture. Requirements concerning participant notification, consent, and withdrawal may differ across jurisdictions and conversation settings. These regulations constrain when and under what conditions conversations may be recorded.
+
+* *Data Protection and Confidentiality Regulations:* The collection, processing, storage, and disclosure of conversation information are subject to applicable privacy and data protection regulations, including PIPEDA, PHIPA, and HIPAA where relevant. These regulations impose restrictions on information access, retention, disclosure, and handling. Such restrictions are particularly significant in confidential professional environments where conversations may contain sensitive or privileged information.
+
+* *Mobile Platform Restrictions:* The companion application must operate within the technical restrictions and distribution policies imposed by supported mobile operating systems, including iOS and Android. These platforms impose restrictions on Bluetooth communication, background execution, notifications, and application permissions. Such restrictions influence how the companion application communicates and synchronizes information with the Doty device.

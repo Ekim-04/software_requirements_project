@@ -1,0 +1,111 @@
+@startuml
+!include ../_style/puml.style
+
+start
+
+:Participant communicates
+withdrawal of consent to the user;
+
+if (Smartphone connection available?) then (yes)
+  :User stops capture through
+  the Companion App;
+else (no)
+  :User stops capture directly
+  on the Doty device;
+  note right: Secondary Scenario 2.1
+endif
+
+:Deactivate recording indication;
+
+if (Communication available?) then (no)
+  :Wait until communication is restored
+  while recording remains inactive;
+else (yes)
+endif
+
+:User reports participant withdrawal;
+
+:Record the withdrawal and
+its associated time;
+
+:Determine applicable removal obligations;
+
+if (Removal required by regime?) then (yes)
+  :Initiate required removal;
+  note right: Secondary Scenario 4.2
+else (no)
+  :Ask whether the participant
+  requests removal;
+
+  if (Removal requested?) then (yes)
+    :Evaluate the removal request;
+  else (no)
+    :Retain contributions as permitted;
+    note right: Secondary Scenario 4.1
+    :Report retention outcome;
+  endif
+endif
+
+if (Removal required or requested?) then (yes)
+
+  if (Removal authorized or required?) then (yes)
+
+    :Remove or redact affected audio,
+    transcript and derived information;
+
+    if (Summary affected?) then (yes)
+      :Regenerate summary using
+      remaining authorized information;
+      note right: Secondary Scenario 6.1
+    else (no)
+    endif
+
+    :Update affected memory
+    and retrieval information;
+
+    if (Removal succeeded?) then (yes)
+      :Confirm successful removal;
+    else (no)
+      :Report unsuccessful removal;
+      note right: Secondary Scenario 6.2
+      :User communicates the failure
+      to the participant;
+      :Keep recording inactive;
+      stop
+    endif
+
+  else (no)
+    :Handle retained information
+    according to applicable obligations;
+    :Explain removal restrictions;
+    note right: Secondary Scenario 5.1
+  endif
+
+else (no)
+endif
+
+:User communicates the outcome
+to the participant;
+
+if (User wishes to record again?) then (yes)
+
+  :Prepare a new capture;
+
+  :Establish applicable consent
+  requirements for the new capture;
+
+  if (Consent requirements satisfied?) then (yes)
+    :Start a new capture;
+    :Activate recording indication;
+  else (no)
+    :Keep recording inactive;
+    note right: Secondary Scenario 8.1
+  endif
+
+else (no)
+  :Keep recording inactive;
+endif
+
+stop
+
+@enduml

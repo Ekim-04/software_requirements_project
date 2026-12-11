@@ -1,0 +1,48 @@
+
+== Control Information
+
+
+[cols="^1,^2,^2,^2,^2"]
+|===
+.2+| *Version* 2+| *Delivery* 2+| *Feedback*
+| _Deadline_ | _Delivered_ | _Received_ | _Integrated_
+
+| **V1**
+| October 18, 2026
+| October 18, 2026
+| October 26, 2026
+| December 10, 2026
+
+| **V2**
+| November 15, 2026
+| Not submitted
+| N/A
+| N/A
+
+| **V3**
+| December 10, 2026
+| December 10, 2026
+| N/A
+| N/A
+|===
+
+[discrete]
+=== Haoran (Mike) Li
+
+Haoran (Mike) Li is a third-year Computer Science student
+at McMaster University and a member of the ACME-41
+requirements engineering team for the Doty project.
+He is referred to as Mike Li within the team. You can contact them at **li2765@mcmaster.ca**.
+
+
+[discrete]
+=== Caidan Klumpenhouwer
+
+Caidan Klumpenhouwer is a student at McMaster University
+and a member of the ACME-41 requirements engineering
+team for the Doty project. He is referred to as CK in
+the versioning tables throughout this document. You can contact them at **klumpenc@mcmaster.ca**.
+
+
+
+

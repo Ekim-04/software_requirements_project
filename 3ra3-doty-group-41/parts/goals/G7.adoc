@@ -1,0 +1,137 @@
+[#g7,reftext=G.7]
+=== (G.7) Stakeholders and requirements sources
+
+ifdef::env-draft[]
+TIP: _Groups of people who can affect the project or be affected by it, and other places to consider for information about the project and system. It lists stakeholders and other requirements sources. It should define stakeholders as categories of people, not individuals, even if such individuals are known at the time of writing. The main goal of chapter <<g7>> is to avoid forgetting any category of people whose input is relevant to the project. It also lists documents and other information that the project, aside from soliciting input from stakeholders, can consult for requirements information._  <<BM22>>
+endif::[]
+
+
+.Stakeholders for ACME Doty
+[cols="1,2,1,1", options="header"]
+|===
+| Stakeholder Type
+| Stakeholder
+| Persona
+| Category
+
+| User
+| Learner / Student
+| Tommy
+| Direct
+
+| User
+| Workplace User
+| Sofia
+| Direct
+
+| User
+| Confidential Professional
+| Smith
+| Direct
+
+| Participant
+| Recorded Conversation Participant
+| Emma
+| Direct
+
+| Client
+| HammerCorp Inc. Representative
+| Adren
+| Direct
+
+| Regulatory
+| Privacy and Recording Authorities
+| —
+| Indirect
+
+| Developer
+| ACME Developers
+| —
+| Indirect
+|===
+
+
+
+==== (G.7.1) Direct Stakeholders
+==== Learners / Students
+Learners are users who directly interact with Doty in educational environments such as lectures, tutorials, and seminars. They use the product to capture spoken material while remaining focused on understanding the lesson and later review information they may have missed or forgotten.
+
+Learners are relevant because traditional note-taking forces students to divide their attention between listening and writing, as identified in G.1 and G.2. Unlike workplace users, learners primarily need to retrieve academic concepts, explanations, and examples for repeated review and examination preparation. These needs influence how Doty should organize, summarize, and retrieve educational content.
+
+==== Tommy (Student)
+
+Tommy is a university student who attends several lectures and tutorials every week. He tries to take detailed notes during class but often finds himself concentrating more on writing than understanding what the instructor is explaining. When preparing for examinations, Tommy sometimes realizes that his notes are incomplete or lack the context needed to understand difficult concepts. He wants to use Doty to focus on lectures and later retrieve definitions, explanations, and worked examples from previous classes.
+
+==== Workplace Users
+Workplace users interact with Doty during professional meetings, standups, planning sessions, and client calls. Their main objective is to participate actively in discussions while preserving decisions, responsibilities, and other important information for future reference.
+
+These users are relevant because simultaneously participating in meetings and taking notes can reduce productivity and engagement. Unlike learners, workplace users primarily need concise records of decisions, deadlines, assigned tasks, and commitments to support professional coordination. Their needs therefore influence how Doty should identify and summarize actionable information from conversations.
+
+==== Sofia (Workplace User)
+
+Sofia works as a project coordinator and attends multiple team meetings and client calls each week. She frequently needs to contribute to discussions while keeping track of deadlines, decisions, concerns, and tasks assigned to different team members. Taking detailed notes often distracts her from the discussion, while reviewing full meeting recordings afterward takes too much time. Sofia wants Doty to allow her to remain actively involved in meetings while providing an efficient way to review decisions, responsibilities, and commitments afterward.
+
+==== Confidential Professionals
+Confidential professionals are users who interact with Doty in environments where conversations may contain private, sensitive, or professionally protected information. Examples include consulting rooms and legal offices, where privacy and confidentiality are particularly important.
+
+This group is relevant because Doty cannot provide sufficient value in confidential environments unless users and conversation participants trust how their information is handled. Their needs influence requirements concerning consent, restricted access, secure storage, retention, and the protection of sensitive information.
+
+==== Smith (Confidential Professional)
+
+Smith is a lawyer who regularly meets with clients to discuss cases containing private and sensitive information. During these meetings, Smith wants to focus on what his clients are saying instead of constantly stopping to write detailed notes. However, confidentiality is essential to his profession, and inaccurate conversation summaries could have serious consequences. Smith would use Doty only if he could trust how information is collected, stored, accessed, and retrieved while respecting applicable privacy and confidentiality obligations.
+
+==== Recorded Conversation Participants
+Recorded conversation participants are individuals whose speech may be captured by Doty, even though they do not necessarily own or operate the device. They are directly affected by recording, processing, storage, and potential disclosure of their spoken information.
+
+These participants are relevant because the success of Doty depends on earning the trust of everyone involved in a recorded conversation, not only its users. Their concerns influence requirements involving recording notification, consent, withdrawal of consent, and the handling of previously recorded contributions.
+
+==== Emma (Recorded Conversation Participant)
+
+Emma is a 29-year-old marketing specialist who regularly participates in team meetings and brainstorming sessions. Although she does not own a Doty device, some of her colleagues use it to record workplace conversations. Emma appreciates the convenience of recorded meetings but is concerned about sensitive or informal remarks being stored or shared without her knowledge. She wants to be clearly informed when a conversation is being recorded, understand how her information will be handled, and have the ability to refuse or withdraw her consent. Emma values a comfortable working environment where she can express her opinions freely without compromising her privacy.
+
+==== Client: HammerCorp Inc.
+HammerCorp Inc. is the client that commissioned ACME to design and develop Doty for its planned launch in the North American market in Fall 2026. HammerCorp defines the overall product vision, establishes business priorities, and reviews the project's progress.
+
+HammerCorp is relevant because it provides the business perspective behind the product and can clarify ambiguities in the case study. Its representatives help determine product scope, target markets, development priorities, and how Doty should balance usability, reliability, privacy, and commercial competitiveness.
+
+==== Adren (HammerCorp Representative)
+
+Adren is a product manager at HammerCorp responsible for overseeing the Doty project and working with ACME during development. He believes there is a market opportunity for a device that allows people to remain focused on important conversations without losing valuable information. He wants Doty to operate effectively across workplace, educational, and confidential professional environments while maintaining sufficient user trust to support market adoption. Adren regularly reviews project decisions and works with the development team to ensure that the product remains aligned with HammerCorp's business objectives and launch expectations.
+
+==== (G.7.2) Indirect Stakeholders
+Privacy and Recording Authorities
+Privacy and recording authorities are government or regulatory organizations responsible for establishing or enforcing rules concerning personal information, conversation recording, and sensitive data. Although they do not directly use Doty, their regulatory responsibilities influence how the product can operate.
+
+These authorities are relevant because Doty is intended for the North American market, where recording, consent, and information-handling obligations may vary depending on jurisdiction and setting. Their requirements influence the legal and privacy constraints that must be considered during the development and operation of Doty.
+
+===== ACME Developers
+
+ACME Developers are responsible for designing, implementing, testing, and maintaining Doty based on the requirements established with HammerCorp and other stakeholders. They do not necessarily use Doty in its intended operating environments but are involved in developing and delivering its functionality.
+
+This group is relevant because its technical expertise helps determine the feasibility of stakeholder requirements and identify potential implementation challenges. Developers also play an important role in ensuring that Doty satisfies its functional requirements and meets its reliability, privacy, and security objectives.
+
+==== (G.7.3) Requirements Sources
+
+===== Personal Information Protection and Electronic Documents Act (PIPEDA)
+
+PIPEDA and its associated privacy guidance provide a source of requirements concerning the handling of personal information. These requirements are relevant to Doty's collection, processing, storage, and retrieval of recorded conversations.
+
+This source supports the project's objective of developing a trustworthy product that respects the privacy of both users and recorded conversation participants. It can help identify applicable obligations regarding the collection, use, protection, and disclosure of personal information.
+
+Reference: https://www.priv.gc.ca/en/privacy-topics/privacy-laws-in-canada/the-personal-information-protection-and-electronic-documents-act-pipeda/[PIPEDA — Office of the Privacy Commissioner of Canada]
+
+===== Personal Health Information Protection Act (PHIPA)
+
+PHIPA provides a source of requirements concerning the handling of personal health information in applicable Ontario healthcare environments. These environments may involve specific obligations regarding confidentiality, consent, storage, and access.
+
+This source is relevant because confidential professional practice is one of Doty's intended operating environments. It helps identify privacy-related requirements that may differ from those applicable to ordinary workplace or educational conversations.
+
+Reference: https://www.ontario.ca/laws/statute/04p03[PHIPA — Government of Ontario]
+
+===== Existing AI Recording Products — PLAUD.AI
+
+PLAUD.AI is an existing AI-assisted recording product that provides a comparable example of conversation capture and processing. Examining this product can help identify existing approaches to recording, transcription, summarization, and information retrieval.
+
+This source is relevant because Doty combines portable recording hardware with intelligent conversation processing. Studying comparable products can help the development team identify stakeholder expectations, existing limitations, and opportunities for product differentiation.
+
+Reference: https://ca.plaud.ai/[PLAUD.AI — Official Website]

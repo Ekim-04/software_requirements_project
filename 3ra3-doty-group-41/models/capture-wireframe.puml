@@ -1,0 +1,13 @@
+@startsalt
+{+
+  <b>Doty - New capture
+  ==
+  Setting | ^Meeting^
+  Location | "Hamilton, Ontario"
+  ..
+  [X] The participants have been told that Doty will record
+  [X] The participants agree to being recorded
+  ..
+  [ Start capture ]
+}
+@endsalt

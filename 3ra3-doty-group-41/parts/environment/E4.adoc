@@ -1,0 +1,10 @@
+[#e4,reftext=E.4]
+=== (E.4) Assumptions
+
+The following assumptions are made regarding the operating environment of ACME Doty:
+
+* *Accurate User Declarations:* It is assumed that users provide accurate information concerning the jurisdiction, conversation setting, and applicable participant consent. Although Doty supports consent management, it cannot independently verify every interaction between users and conversation participants. This assumption allows the system to apply the appropriate regime based on the information available to it.
+
+* *Availability of Connectivity:* It is assumed that users will have access to a compatible smartphone and that device connectivity and internet access will become available when synchronization and conversation processing are required. Continuous connectivity is not assumed during an active capture, as the Doty device can temporarily retain recorded audio locally. This assumption enables delayed synchronization and processing when connectivity is restored.
+
+* *Maintenance of Regime Rules:* It is assumed that HammerCorp, with assistance from qualified legal advisers, maintains accurate and up-to-date recording, consent, and data protection rules for the jurisdictions and settings supported by the system. Changes to applicable regulations are expected to be communicated and incorporated into the maintained regime rules. This assumption enables Doty to determine applicable obligations using the configured rules rather than independently interpreting legislation.

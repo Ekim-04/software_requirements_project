@@ -1,0 +1,47 @@
+@startuml
+!include ../_style/puml.style
+
+left to right direction
+skinparam nodesep 25
+skinparam ranksep 45
+skinparam linetype polyline
+
+interface MemoryAccess {
+  +listCaptures(): Capture [0..*]
+  +searchCaptures(keyword: String, setting: Setting [0..1]): Capture [0..*]
+  +getCapture(id: String): Capture
+  +organizeCaptures(orderBy: String): Capture [0..*]
+  +exportSummary(capture: Capture): Summary
+  +shareCapture(capture: Capture, recipient: User): boolean
+  +deleteCapture(capture: Capture): boolean
+}
+
+interface AskQuestion {
+  +ask(question: String, scope: QueryScope, capture: Capture [0..1], setting: Setting [0..1]): Query
+}
+
+' Domain model classes
+class Capture <<DomainModel>>
+class Summary <<DomainModel>>
+class User <<DomainModel>>
+class Query <<DomainModel>>
+
+' Domain model enumerations
+enum Setting <<DomainModel>>
+enum QueryScope <<DomainModel>>
+
+' MemoryAccess dependencies
+MemoryAccess ..> Capture
+MemoryAccess ..> Summary
+MemoryAccess ..> User
+MemoryAccess ..> Setting
+
+' AskQuestion dependencies
+AskQuestion ..> Capture
+AskQuestion ..> Setting
+AskQuestion ..> Query
+AskQuestion ..> QueryScope
+
+@enduml
+
+@enduml

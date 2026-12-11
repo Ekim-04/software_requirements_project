@@ -1,0 +1,53 @@
+@startuml
+!include ../_style/puml.style
+
+interface CaptureControl {
+  +startCapture(setting: Setting, jurisdiction: String): Capture
+  +pauseCapture(capture: Capture): Capture
+  +endCapture(capture: Capture): Capture
+}
+
+interface ConsentRules {
+  +getRegime(jurisdiction: String, setting: Setting): Regime
+  +recordConsent(capture: Capture, participant: Participant, form: ConsentForm): Consent
+  +withdrawConsent(capture: Capture, participant: Participant): Consent
+}
+
+interface ProcessCapture {
+  +process(capture: Capture): Capture
+  +redact(capture: Capture, participant: Participant): Capture
+}
+
+interface MemoryAccess {
+  +listCaptures(): Capture [0..*]
+  +getCapture(id: String): Capture
+  +exportSummary(capture: Capture): Summary
+  +deleteCapture(capture: Capture)
+}
+
+interface AskQuestion {
+  +ask(question: String, scope: Capture [0..*]): Query
+}
+
+class Capture <<DomainModel>>
+class Participant <<DomainModel>>
+class Consent <<DomainModel>>
+class Regime <<DomainModel>>
+class Summary <<DomainModel>>
+class Query <<DomainModel>>
+enum Setting <<DomainModel>>
+enum ConsentForm <<DomainModel>>
+
+CaptureControl ..> Capture
+CaptureControl ..> Setting
+ConsentRules ..> Regime
+ConsentRules ..> Consent
+ConsentRules ..> ConsentForm
+ConsentRules ..> Participant
+ProcessCapture ..> Capture
+ProcessCapture ..> Participant
+MemoryAccess ..> Capture
+MemoryAccess ..> Summary
+AskQuestion ..> Query
+AskQuestion ..> Capture
+@enduml

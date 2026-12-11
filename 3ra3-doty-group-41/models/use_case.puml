@@ -1,0 +1,31 @@
+@startuml
+
+!include ../_style/puml.style
+  
+left to right direction
+
+actor User as U
+actor Participant as P
+
+rectangle "System" {
+  usecase "Capture a meeting" as UC1
+  usecase "Capture a lecture" as UC2
+  usecase "A participant revokes consent\nduring a conversation" as UC3
+  usecase "Review and manage memory" as UC4
+  usecase "Ask Doty a question" as UC5
+}
+
+U --> UC1
+U --> UC2
+U --> UC4
+U --> UC5
+
+P --> UC1
+P --> UC2
+P --> UC3
+
+UC3 .> UC1 : <<extends>>
+UC5 .> UC4 : <<extends>>
+@enduml
+
+  
